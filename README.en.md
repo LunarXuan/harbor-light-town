@@ -13,7 +13,7 @@ The instant **OpenAI Codex, Claude Code, Google Antigravity, or DeepSeek Harness
 
 </div>
 
-<!-- When editing on GitHub Web, drag and drop web-upload-only/readme-video-720p-silent-8.39MB.mp4 below this line -->
+https://github.com/user-attachments/assets/23b613ea-bf83-4111-8ccf-b29423133699
 
 ---
 

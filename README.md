@@ -13,7 +13,7 @@
 
 </div>
 
-<!-- 网页端编辑此文件时，直接将 web-upload-only/readme-video-720p-silent-8.39MB.mp4 拖到此行下方即可生成原生视频播放器 -->
+https://github.com/user-attachments/assets/23b613ea-bf83-4111-8ccf-b29423133699
 
 ---
 
