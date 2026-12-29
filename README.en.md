@@ -92,3 +92,9 @@ See [source/Updater.cs](source/Updater.cs) for the version check, package verifi
 
 1. If building from a checkout, extract the matching Windows x64 ZIP and copy `Microsoft.Web.WebView2.Core.dll`, `Microsoft.Web.WebView2.WinForms.dll` and `WebView2Loader.dll` into the repository root alongside `source/`. Skip this step if building in the extracted package.
 2. Quit the game. Open PowerShell in the folder containing `source/` and run `.\source\重新编译.ps1`. The script creates or replaces `Harbor.exe` in that folder.
+
+---
+
+## Community Links
+
+[LINUX DO](https://linux.do/)
