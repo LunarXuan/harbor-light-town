@@ -6594,21 +6594,22 @@ function start(){
  return {stock:{coin:12,plank:6,grain:1,fish:1},islands:[freshIsland(0)],index:0,tab:'grain',
  beds:[1,1,0],catch:[],rounds:{},results:{},counts:Object.fromEntries(Object.keys(jobs).map(k=>[k,0]))};
 }
-let savedText=null,unreadableSave=false;
+let savedText=null,unreadableSave=null;
 function loadGame(){
+ let raw=null;
  try{
-  savedText=localStorage.getItem(key);
-  const o=JSON.parse(savedText??localStorage.getItem('harbor-archipelago-3.0.1')??localStorage.getItem('harbor-archipelago-3.0')??localStorage.getItem('harbor-archipelago-2.3')??localStorage.getItem(previousKey));
-  if(o?.islands?.[o.index]&&Object.hasOwn(jobs,o.tab)&&o.stock&&o.counts&&o.rounds&&o.results&&
-     Array.isArray(o.beds)&&o.beds.length===3&&Array.isArray(o.islands)&&o.islands.every(a=>
-      Array.isArray(a?.lots)&&[9,12].includes(a.lots.length)&&Array.isArray(a.roads)&&a.lots.length===a.roads.length&&
-      a.lots.every(l=>!l||Object.hasOwn(houses,l.type))&&(!a.folk||Array.isArray(a.folk)&&a.folk.length===3))&&
-     (!o.seas||o.seas.bridge&&o.seas.aurora&&o.seas.stars&&o.seas.sites&&typeof o.seas.sites==='object'))return o;
- }catch{}
- unreadableSave=savedText!==null;
+  savedText=raw=localStorage.getItem(key);
+  if(raw!==null)return readTownSave(raw);
+  for(const old of ['harbor-archipelago-3.0.1','harbor-archipelago-3.0','harbor-archipelago-2.3',previousKey]){
+   raw=localStorage.getItem(old);
+   if(raw!==null)return readTownSave(raw,old===previousKey);
+  }
+ }catch{
+  // Never replace a rejected save with a fresh game or an older snapshot.
+  if(raw!==null){unreadableSave={raw};return start()}
+ }
  return start();
 }
-const data=loadGame(),stock=data.stock;
 const island=()=>data.islands[data.index];
 const boost=type=>Math.max(0,...island().lots.map(x=>x?.type===type?x.level:0));
 const sheet=$('sheet'),host=$('work'),map=$('map');
@@ -6909,7 +6910,8 @@ function outcome(k,r){
   return;
  }
  const subtitle=k==='lamp'?String(r.subtitle??'').replace(/^送货到这里多得 1 金币。/,'配送到这里多得 1 金币。'):r.subtitle;
- host.innerHTML='<div class="medal">'+icon(k,'crown')+'<h2>'+({lamp:'点灯完成',fish:'收竿啦',boat:'顺利送达',jewel:'货物归仓',puzzle:'明信片拼好了'})[k]+'</h2><p>'+r.text+subtitle+'</p><div>'+amount('coin',r.coins)+(r.wood?amount('plank',r.wood):'')+(r.extra?amount('fish',r.extra):'')+'</div><p>'+(seaTie(k)||'奖励已入库，随时可以离开。')+'</p><div class="row">'+btn('continue',k==='boat'?'查看送货单':k==='puzzle'?'下一张':'再玩一局','mini')+(k==='puzzle'?btn('gallery','打开画册'):btn('toTown','回去建设'))+'</div></div>';
+ host.innerHTML='<div class="medal">'+icon(k,'crown')+'<h2>'+({lamp:'点灯完成',fish:'收竿啦',boat:'顺利送达',jewel:'货物归仓',puzzle:'明信片拼好了'})[k]+'</h2><p class="receiptText"></p><div>'+amount('coin',r.coins)+(r.wood?amount('plank',r.wood):'')+(r.extra?amount('fish',r.extra):'')+'</div><p>'+(seaTie(k)||'奖励已入库，随时可以离开。')+'</p><div class="row">'+btn('continue',k==='boat'?'查看送货单':k==='puzzle'?'下一张':'再玩一局','mini')+(k==='puzzle'?btn('gallery','打开画册'):btn('toTown','回去建设'))+'</div></div>';
+ host.querySelector('.receiptText').textContent=r.text+subtitle;
 }
 let lampHold=null;
 function finishLamp(pay){
@@ -7043,6 +7045,8 @@ setInterval(()=>{
   });
  }
 },125);
+function emptyAngling(){return {kept:{},records:[],baits:{}}}
+function emptyFreight(){return {choice:0,hold:{},records:dock.modes.map(()=>({wins:0,best:0,chain:0}))}}
 function applyTransferredGame(next){
  supplyTrip=routePlan=null;
  if(fishingSession){delete data.rounds.fish;stopFishing()}
@@ -7050,8 +7054,8 @@ function applyTransferredGame(next){
  Object.assign(stock,next.stock);
  for(const k of Object.keys(data))delete data[k];
  Object.assign(data,next,{stock});
- journal=data.angling??={kept:{},records:[],baits:{}};
- manifest=data.freight??={choice:0,hold:{},records:dock.modes.map(()=>({wins:0,best:0,chain:0}))};
+ journal=data.angling??=emptyAngling();
+ manifest=data.freight??=emptyFreight();
  prepareTown();wideWater(false);window.townBridge?.view('town');update();
 }
 
@@ -7124,7 +7128,10 @@ function prepareIsland(a,i){
  a.festival??=false;
  prepareCommunity(a,i);
 }
-function preparePorts(){
+function preparePorts(data){
+ const prior=data.islands.at(-1);
+ if(data.islands.length>=3&&data.demand===undefined&&prior.routes===undefined&&count(prior)>=6)prior.legacyPass=true;
+ for(const a of data.islands)a.routes??={letter:a.delivered,grain:a.delivered,fish:a.delivered};
  while(data.islands.length<3)data.islands.push(freshIsland(data.islands.length));
  data.islands.forEach(prepareIsland);
  data.trips??=0;
@@ -7143,7 +7150,6 @@ function preparePorts(){
    data.card=harbor;
   }
  }
- settle();
 }
 function produceBonus(k,qty=1){
  const p=portAt(data.index);
@@ -7731,7 +7737,6 @@ function finishPicture(pay){
 
 // Dockside orders. The town owns payouts; the board only changes its order.
 const dock=window.dockGame;
-let manifest=data.freight??={choice:0,hold:{},records:dock.modes.map(()=>({wins:0,best:0,chain:0}))};
 const dcIcon=k=>k==='boat'?icon('boat'):window.cargoIcon(k);
 const dcTitle=s=>s.mode===0?s.customer+'的订单':dock.modes[s.mode][0];
 const dcHome=s=>Math.max(0,...data.islands[s.origin].lots.map(b=>b?.type==='home'?b.level:0));
@@ -7973,7 +7978,6 @@ function dockPanel(){
 
 // Each island keeps its own active rod, bait and unacknowledged catch.
 const angling=window.fishingGame;
-let journal=data.angling??={kept:{},records:[],baits:{}};
 const fishShell=document.querySelector('.shell');
 function wideWater(on){
  fishShell.classList.toggle('wide-water',on);
@@ -8248,7 +8252,7 @@ function openFishing(){
 
 // The player chooses one file. Only the town's game state crosses between windows.
 const transferLimit=1024*1024,transferBackup=key+'-previous';
-function readTownSave(raw){
+function readTownSave(raw,legacy=false){
  const check=ok=>{if(!ok)throw new Error('存档内容无效')};
  check(typeof raw==='string'&&raw.length<=transferLimit&&new Blob([raw]).size<=transferLimit);
  const d=JSON.parse(raw.replace(/^\uFEFF/,''));
@@ -8277,7 +8281,14 @@ function readTownSave(raw){
  check(only(d,['stock','islands','index','tab','beds','catch','rounds','results','counts','trips','album','pages','card','freight','angling','ship','landing','demand','seas']));
   check(d.demand===undefined||int(d.demand,24));
  check(counters(d.stock,Object.keys(stockNames))&&counters(d.counts,Object.keys(jobs))&&str(d.tab)&&Object.hasOwn(jobs,d.tab));
- check(arr(d.islands)&&d.islands.length>=3&&int(d.index,d.islands.length-1)&&int(d.trips));
+ check(arr(d.islands)&&d.islands.length>0&&int(d.index,d.islands.length-1));
+ if(legacy){
+  // Pre-port saves predate the starter islands, fishing journal and cargo records.
+  preparePorts(d);
+  d.angling??=emptyAngling();
+  d.freight??=emptyFreight();
+ }
+ check(d.islands.length>=3&&int(d.trips));
  const place=i=>int(i,d.islands.length-1);
  const cards=window.postcardCount;
  check(arr(d.beds,3)&&d.beds.every(x=>int(x))&&int(d.card,cards-1)&&slots(d.pages,cards));
@@ -8401,6 +8412,7 @@ function saveTransfer(){
   '<p>在原浏览器或旧设备上点「导出存档」，再到要继续游戏的网页版或悬浮窗点「导入存档」。两边的进度各自保存，AI 设置不变。街角留影试玩版可以导入 3.0.1 的旧档，进度单独保存。含日记的存档请在此试玩版中使用。</p>'+
   '<h3>当前进度</h3><div class="tr-summary" id="trCurrent"></div>'+
   '<div class="tr-actions">'+button('export','导出存档')+button('import','导入存档','btn')+'</div>'+
+  (unreadableSave?button('original','另存无法读取的原始存档','mini full'):'')+
   '<input id="trFile" type="file" accept=".json,application/json" hidden>'+
   '<details id="trAlternative"><summary>无法下载？用文本迁移</summary>'+
   '<p>在原存档所在的窗口点「生成文本」，复制全文。到要继续游戏的窗口粘贴后，点「预览文本」。</p>'+
@@ -8432,7 +8444,7 @@ function saveTransfer(){
   panel.querySelector('[data-transfer=cancel]').onclick=saveTransfer;
   panel.querySelector('[data-transfer=confirm]').onclick=()=>{
    if(!panel.isConnected)return;
-   const before=JSON.stringify(data),damaged=unreadableSave?savedText:null;
+   const before=JSON.stringify(data),damaged=unreadableSave,previousText=savedText;
    let prior;
    try{
     if(!currentSave(before)){
@@ -8440,7 +8452,7 @@ function saveTransfer(){
     }
     prior=localStorage.getItem(transferBackup);
     if(!unreadableSave)localStorage.setItem(transferBackup,before);
-    writeProgress(JSON.stringify(next));unreadableSave=false;
+    writeProgress(JSON.stringify(next));unreadableSave=null;
    }catch{
     try{
      if(prior===null)localStorage.removeItem(transferBackup);
@@ -8450,7 +8462,13 @@ function saveTransfer(){
     return;
    }
    try{applyTransferredGame(next)}catch{
-    try{if(currentSave(before)){writeProgress(damaged??before);unreadableSave=damaged!==null}}catch{}
+    try{
+     if(currentSave(before)){
+      if(damaged&&previousText===null){localStorage.removeItem(key);savedText=null}
+      else writeProgress(damaged?previousText:before);
+      unreadableSave=damaged;
+     }
+    }catch{}
     applyTransferredGame(JSON.parse(before));
     $('trError').textContent='读取进度时出了问题，已恢复原进度。';
     return;
@@ -8473,13 +8491,14 @@ function saveTransfer(){
   if(action==='import'){file.click();return}
   if(action==='restore'){preview(backup,true);return}
   if(action==='preview'){preview(field.value);return}
-  const raw=snapshot();
-  if(!raw)return;
+  const original=action==='original'&&unreadableSave;
+  const raw=original?unreadableSave.raw:snapshot();
+  if(raw==null)return;
   if(action==='text'){field.value=raw;field.focus();field.select();return}
-  if(action==='export'){
+  if(action==='export'||original){
    const link=document.createElement('a');
    link.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
-   link.download='候时小镇-街角留影-'+new Date().toISOString().slice(0,10)+'.json';
+   link.download=(original?'候时小镇-未读取原档-':'候时小镇-街角留影-')+new Date().toISOString().slice(0,10)+'.json';
    root.append(link);link.click();link.remove();
    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
    fail('如果没有出现下载文件，可展开「用文本迁移」。');
@@ -8489,12 +8508,9 @@ function saveTransfer(){
 
 // Shared island progress, local delivery quotes and the timber shop.
 function prepareTown(){
- const prior=data.islands.at(-1);
- if(data.islands.length>=3&&data.demand===undefined&&prior.routes===undefined&&count(prior)>=6)prior.legacyPass=true;
- for(const a of data.islands)a.routes??={letter:a.delivered,grain:a.delivered,fish:a.delivered};
- preparePorts();prepareSeas();
+ preparePorts(data);settle();prepareSeas();
 }
-function journey(a){
+function localJourney(a){
  const n=count(a),kind=new Set(),upgraded=new Set();
  let lit=0;
  for(const l of a.lots)if(l){kind.add(l.type);if(l.level>=2)upgraded.add(l.type);if(l.power)lit++}
@@ -8510,6 +8526,10 @@ function journey(a){
  ];
  const best=(kind.size+12-n<4?goals.slice(1):goals).reduce((b,g)=>g.score>b.score?g:b);
  const local=n>=6&&(best.score===1||a.legacyPass===true);
+ return {goals,best,n,local};
+}
+function journey(a){
+ const {goals,best,n,local}=localJourney(a);
  const crossing=data.islands.length===6&&a===data.islands[5]&&data.seas&&!data.seas.pass&&data.seas.bridge.first===null;
  const pending=logbook.pending(a),ready=local&&!crossing&&!pending;
  return {goals,ready,local,crossing,pending,hint:local&&crossing?bridgeNext():local&&pending?'再看一看当地见闻':ready?'可以开辟新岛':n<6?'先建满 6 栋 · 已有 '+n+' 栋':'三选一 · '+best.hint,n};
@@ -10731,7 +10751,7 @@ const logbook=(()=>{
    if(+k<15&&o.i===first(r))s.roam.puzzle[r]=true;
    if(+k>=15&&+k<27&&o.i===first(r)+2)s.roam.fish[r]=true;
   }
-  if((n===9||n===12)&&journey(data.islands[n-1]).local)s.roam.prior=n;
+  if((n===9||n===12)&&localJourney(data.islands[n-1]).local)s.roam.prior=n;
  }
  function valid(o,d){
   if(o===undefined)return true;
@@ -11306,7 +11326,7 @@ const seaRegions=[
 ];
 function prepareSeas(){
  if(!data.seas){
-  const pass=data.islands.length>6||data.islands.length===6&&journey(data.islands[5]).local;
+  const pass=data.islands.length>6||data.islands.length===6&&localJourney(data.islands[5]).local;
   data.seas={pass,bridge:freshBridge(),aurora:auroraWorks.fresh(),stars:starWorks.fresh(),sites:{},pin:null};
  }
  logbook.init();outfits.init();streetDiary.init();advanceSites(Date.now());
@@ -11316,7 +11336,7 @@ function validSeas(d){
  if(!s||Object.keys(s).some(k=>!['pass','bridge','aurora','stars','sites','pin','origins','visits','roam','design','diary'].includes(k))||typeof s.pass!=='boolean')return false;
  if(!streetDiary.valid(s.diary,d)||!visits.valid(s.visits,d)||!logbook.valid(s.roam,d)||!outfits.valid(s.design,d))return false;
  if(!starWorks.validOrigins(s.origins,d)||!validBridge(s.bridge,d)||!auroraWorks.valid(s.aurora,d)||!starWorks.valid(s.stars,d)||!validSites(s,d))return false;
- if(s.pass&&(d.islands.length<6||d.islands.length===6&&!journey(d.islands[5]).local))return false;
+ if(s.pass&&(d.islands.length<6||d.islands.length===6&&!localJourney(d.islands[5]).local))return false;
  if(d.islands.length>6&&!s.pass&&s.bridge.first===null)return false;
  if(p===null)return true;
  if(!p||!Number.isSafeInteger(p.i)||!d.islands[p.i]||!Number.isSafeInteger(p.slot))return false;
@@ -11357,7 +11377,7 @@ function seasSuggestion(){
  const k=data.index,s=data.seas;if(!s)return null;
  if(k===data.islands.length-1&&journey(island()).ready)return ['去'+islandName(k+1)+'看看',outlook];
  if(k>=3&&k<=5&&s.bridge.first===null)return [bridgeNext(),bridgeShow];
- if(k>=6&&k<12&&logbook.pending(island())&&journey(island()).local)return ['挑一段当地见闻',()=>logbook.show(logbook.zone(k))];
+ if(k>=6&&k<12&&logbook.pending(island())&&localJourney(island()).local)return ['挑一段当地见闻',()=>logbook.show(logbook.zone(k))];
  if(k>=6&&k<=8)return auroraWorks.hint();
  if(k>=9&&k<=11)return starWorks.hint();
  return null;
@@ -11655,6 +11675,10 @@ const scenery=(()=>{
 })();
 
 if($('frame'))window.townGame={suspend(){fishingSession?.suspend();save()},saved:()=>canSave,closeSheet,scenery};
+// Save validation needs the complete games, map and diary modules above.
+const data=loadGame(),stock=data.stock;
+let manifest=data.freight??=emptyFreight();
+let journal=data.angling??=emptyAngling();
 prepareTown();
 update();
 })();

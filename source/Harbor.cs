@@ -16,7 +16,8 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly:AssemblyTitle("候时小镇")]
 [assembly:AssemblyDescription("群岛手记 · 桌面游戏与本地任务提醒")]
-[assembly:AssemblyVersion("3.1.0.0")]
+[assembly:AssemblyVersion("3.1.1.0")]
+[assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 internal sealed partial class Harbor : Form
 {
@@ -98,6 +99,9 @@ internal sealed partial class Harbor : Form
             catch(Exception err){Fatal(err);}
             finally{mutex.ReleaseMutex();}
         }
+#if !TEST
+        if(installedUpdate!=null)installedUpdate.Restart();
+#endif
         return result;
     }
     static void Fatal(Exception err)
@@ -340,8 +344,15 @@ internal sealed partial class Harbor : Form
                     while(pending.Count>0)Post(pending.Dequeue());
 #if TEST
                     RunTests();
+#else
+                    StartUpdates();
 #endif
                     return;
+#if !TEST
+                case "check-update":
+                    if(!consentOpen)ShowUpdates();
+                    return;
+#endif
                 case "drag":
                     ReleaseCapture();SendMessage(Handle,0x00A1,new IntPtr(2),IntPtr.Zero);return;
                 case "close":Close();return;

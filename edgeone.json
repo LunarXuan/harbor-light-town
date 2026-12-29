@@ -1,6 +1,12 @@
 {
   "outputDirectory": "docs",
   "installCommand": "npm install --ignore-scripts --no-audit --no-fund --no-package-lock",
+  "redirects": [
+    { "source": "/downloads/候时小镇-街角留影-试玩版-Windows-x64.zip", "destination": "/downloads/harbor-light-town-v3.1.1-preview-Windows-x64.zip", "statusCode": 302 },
+    { "source": "/downloads/候时小镇-街角留影-试玩版.html", "destination": "/downloads/harbor-light-town-v3.1.1-preview.html", "statusCode": 302 },
+    { "source": "/media/pv-zh.mp4", "destination": "/media/pv-zh-3.1.1.mp4", "statusCode": 302 },
+    { "source": "/media/pv-silent.mp4", "destination": "/media/pv-silent-3.1.1.mp4", "statusCode": 302 }
+  ],
   "headers": [
     {
       "source": "/*",

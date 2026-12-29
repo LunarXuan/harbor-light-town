@@ -78,12 +78,14 @@ internal sealed partial class Harbor
                 next="重新打开 "+title+" 后，新的任务将不再通知小镇。";
             }
             Line(detail,51,44,light);
-            Line(add?"不保存对话，不代替你审批。已有配置会自动备份。":"只移除本程序的配置，原文件会自动备份。",96,35,muted);
+            string privacy=add?"不保存对话，不代替你审批。":"只移除小镇写入的通知配置。";
+            Line(privacy+"\r\n修改前会在原目录完整备份已有配置。\r\n备份可能含密钥，请勿分享。备份需手动清理。",95,62,muted);
             var details=new TextBox{
-                Bounds=Box(21,140,354,138),Multiline=true,ReadOnly=true,WordWrap=true,ScrollBars=ScrollBars.Vertical,TabStop=false,
+                Bounds=Box(21,162,354,116),Multiline=true,ReadOnly=true,WordWrap=true,ScrollBars=ScrollBars.Vertical,TabStop=false,
                 BorderStyle=BorderStyle.FixedSingle,BackColor=Color.FromArgb(15,29,48),ForeColor=muted,
                 Font=new Font("Microsoft YaHei UI",U(12),FontStyle.Regular,GraphicsUnit.Pixel),
                 Text="配置文件\r\n"+path+"\r\n"+(tool=="deepseek"?"加载插件\r\n"+Path.Combine(Path.GetDirectoryName(exe),"deepseek","harbor.mjs"):"提醒程序\r\n"+exe)
+                    +"\r\n同目录备份（如有）\r\n"+Path.GetFileName(path)+".HarborLight-时间戳.bak"
             };
             Controls.Add(details);
             Line(next,287,46,light);

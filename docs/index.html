@@ -525,6 +525,8 @@
       text-align: center;
     }
 
+    .dl-count { color: var(--teal); font-size: 14px; font-variant-numeric: tabular-nums; margin: 0 0 8px; }
+    .count-note { color: var(--text-muted); font-size: 13px; line-height: 1.75; margin: 14px 0 0; text-align: center; }
     /* 下载双卡片 */
     .download-grid {
       display: grid;
@@ -754,7 +756,7 @@
       <div class="container">
         <div class="hero-badge">
           <span class="dot"></span>
-          <span data-i18n="hero_badge">v3.1 街角留影 · 免费开源 · 纯离线本地运行</span>
+          <span data-i18n="hero_badge">v3.1.1 街角留影 · 免费开源 · 可离线游玩</span>
         </div>
 
         <div class="hero-poster-wrap">
@@ -771,14 +773,14 @@
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5L4 2.5Z"/></svg>
             <span data-i18n="cta_play">立即在线试玩（免下载）</span>
           </a>
-          <a class="btn btn-secondary" href="./downloads/候时小镇-街角留影-试玩版-Windows-x64.zip" download>
+          <a class="btn btn-secondary" href="./downloads/harbor-light-town-v3.1.1-preview-Windows-x64.zip" data-package="windows" download="harbor-light-town-v3.1.1-preview-Windows-x64.zip">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.75 1.5a.75.75 0 0 0-1.5 0v7.69L4.78 6.72a.75.75 0 1 0-1.06 1.06l3.75 3.75a.75.75 0 0 0 1.06 0l3.75-3.75a.75.75 0 1 0-1.06-1.06L8.75 9.19V1.5ZM2.75 13a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z"/></svg>
-            <span data-i18n="cta_win">下载 Windows 悬浮窗版（869 KB）</span>
+            <span data-i18n="cta_win">下载 Windows 悬浮窗版（889 KB）</span>
           </a>
         </div>
 
         <div class="hero-sublinks">
-          <a href="./downloads/候时小镇-街角留影-试玩版.html" download data-i18n="sub_html">下载单文件离线版（690 KB · 跨平台）</a>
+          <a href="./downloads/harbor-light-town-v3.1.1-preview.html" data-package="html" download="harbor-light-town-v3.1.1-preview.html" data-i18n="sub_html">下载单文件离线版（691 KB · 跨平台）</a>
           <span>·</span>
           <a href="#trailer" data-i18n="sub_pv">看 78 秒实机宣传片</a>
           <span>·</span>
@@ -800,19 +802,19 @@
         <div class="section-head">
           <span class="section-kicker" data-i18n="pv_kicker">78-SECOND TRAILER</span>
           <h2 data-i18n="pv_title">78 秒看懂《候时小镇》</h2>
-          <p data-i18n="pv_desc">全程实机演示，可直接切换普通话旁白版与纯音乐无旁白版。</p>
+          <p data-i18n="pv_desc">两版实机演示都保留了配乐和游戏音效，可以随时切换普通话旁白。</p>
         </div>
 
         <div class="video-card">
           <div class="video-bar">
-            <span class="video-caption" data-i18n="pv_tip">已压缩为 8.39 MB 轻享高清版，点击播放才加载流量</span>
+            <span class="video-caption" data-i18n="pv_tip">点击播放后加载视频</span>
             <div class="track-switch" role="tablist" aria-label="Video Audio Track">
               <button class="track-btn active" type="button" data-track="zh" data-i18n="track_zh">普通话旁白版</button>
-              <button class="track-btn" type="button" data-track="silent" data-i18n="track_silent">纯音乐无旁白版</button>
+              <button class="track-btn" type="button" data-track="silent" data-i18n="track_silent">无旁白版</button>
             </div>
           </div>
           <video id="pvVideo" class="video-player" controls playsinline preload="none" poster="./media/banner.jpg">
-            <source id="pvSource" src="./media/pv-zh.mp4" type="video/mp4" />
+            <source id="pvSource" src="./media/pv-zh-3.1.1.mp4" type="video/mp4" />
           </video>
         </div>
       </div>
@@ -857,7 +859,7 @@
                 <li data-i18n="f2_li3">没有用这些工具也能完整游玩，内置 3/5 分钟倒计时和 10 秒「试提醒」模拟</li>
               </ul>
               <div class="privacy-note" data-i18n="f2_privacy">
-                隐私承诺：全程本机运行，无需 API Key，不联网上传数据。接收器只在内存中识别事件类型，不保存提示词与对话正文，修改配置前自动留存 .bak 备份并支持一键解除关联。
+                AI 提醒在本机处理，无需 API Key，不保存提示词或回复正文。Windows 版可向 GitHub 检查更新，存档和对话都留在本机。
               </div>
             </div>
             <div class="feature-media">
@@ -922,8 +924,9 @@
           <div class="dl-card featured">
             <div class="dl-head">
               <h3 data-i18n="dl_win_title">Windows 悬浮窗版</h3>
-              <span class="size-badge">ZIP · 869 KB</span>
+              <span class="size-badge">ZIP · 889 KB</span>
             </div>
+            <div class="dl-count" data-count="windows" hidden></div>
             <p class="dl-desc" data-i18n="dl_win_desc">最完整的「边等 AI 边玩」体验，适合日常在 Windows 上使用 AI 编程工具的开发者。</p>
             <ul class="dl-points">
               <li data-i18n="dl_win_p1">一键关联 Codex / Claude Code / Antigravity / DeepSeek Harness</li>
@@ -931,12 +934,12 @@
               <li data-i18n="dl_win_p3">随包附带全部 C# / HTML 源码与本机重新编译脚本</li>
             </ul>
             <div class="dl-actions">
-              <a class="btn btn-primary" href="./downloads/候时小镇-街角留影-试玩版-Windows-x64.zip" download>
+              <a class="btn btn-primary" href="./downloads/harbor-light-town-v3.1.1-preview-Windows-x64.zip" data-package="windows" download="harbor-light-town-v3.1.1-preview-Windows-x64.zip">
                 <span data-i18n="dl_win_btn">直接下载 Windows 版</span>
               </a>
             </div>
             <div class="dl-footnote" data-i18n="dl_win_note">
-              需要 Windows x64、.NET Framework 4.8 与系统自带 Edge WebView2。解压后运行 Harbor.exe；因个人作品暂未购买商业签名，首次运行如遇 SmartScreen 提示，可点「仍要运行」或直接审计包内 source/ 源码自行编译。
+              需要 Windows x64、.NET Framework 4.8 和 Edge WebView2。解压后运行 Harbor.exe，程序尚未签名。3.1.0 用户请先导出存档，退出后将新版解压到原位置。以后小镇会自动检查更新，点「下载并安装」再升级。
             </div>
           </div>
 
@@ -944,8 +947,9 @@
           <div class="dl-card">
             <div class="dl-head">
               <h3 data-i18n="dl_web_title">在线试玩 / 单文件离线版</h3>
-              <span class="size-badge">HTML · 690 KB</span>
+              <span class="size-badge">HTML · 691 KB</span>
             </div>
+            <div class="dl-count" data-count="html" hidden></div>
             <p class="dl-desc" data-i18n="dl_web_desc">Windows、macOS、Linux 与手机浏览器通用，零安装、零后端，打开就能先逛一圈海岛。</p>
             <ul class="dl-points">
               <li data-i18n="dl_web_p1">完整包含 3.1「街角留影」全部海域、小玩法、日记与剧情</li>
@@ -956,15 +960,16 @@
               <a class="btn btn-primary" href="./play.html" target="_blank" rel="noopener">
                 <span data-i18n="dl_web_play">立即在线试玩</span>
               </a>
-              <a class="btn btn-secondary" href="./downloads/候时小镇-街角留影-试玩版.html" download>
+              <a class="btn btn-secondary" href="./downloads/harbor-light-town-v3.1.1-preview.html" data-package="html" download="harbor-light-town-v3.1.1-preview.html">
                 <span data-i18n="dl_web_down">下载离线单文件</span>
               </a>
             </div>
             <div class="dl-footnote" data-i18n="dl_web_note">
-              在线试玩进度保存在当前浏览器本地存储中；更换浏览器、清理缓存或转用 Windows 悬浮窗版前，可在游戏内「图鉴 → 迁移存档」一键导出备份。
+              存档保存在当前浏览器。切换域名、网址协议、离线文件或设备前，请在「图鉴 → 迁移存档」导出备份，再到新位置导入。
             </div>
           </div>
         </div>
+        <p class="count-note" id="countNote" hidden data-i18n="count_note">按下载请求计次，含重复下载和测试。官网自 3.1.1 起统计，GitHub 含历史版本。数据会稍有延迟。</p>
       </div>
     </section>
 
@@ -983,7 +988,7 @@
           </details>
           <details class="faq-item">
             <summary data-i18n="q2">关联 AI 工具会读取、保存或上传我的代码和聊天记录吗？</summary>
-            <div class="faq-body" data-i18n="a2">不会。程序全程在你的电脑本机运行，不需要任何 API Key，也不会向外部发送请求。本机钩子接收器只在内存中识别事件状态（运行中 / 待确认 / 已结束 / 异常），绝不保存提示词与回复正文，传给窗口的只有工具名、状态和会话标识；写入配置前会自动生成 .bak 备份，在设置里可随时一键解除关联。</div>
+            <div class="faq-body" data-i18n="a2">小镇只在本机识别工具、会话和任务状态，不保存或上传代码和对话。修改已有配置前，会在原目录留下 .HarborLight-时间戳.bak 备份，里面可能有密钥。请勿分享。确认工具工作正常后，可手动删除不再需要的备份，解除关联时会保留这些文件。Windows 版每天最多自动向 GitHub 检查一次更新，可在「关联 AI」或「AI 设置」里的「检查更新」中关闭。</div>
           </details>
           <details class="faq-item">
             <summary data-i18n="q3">为什么 Windows 首次打开 Harbor.exe 会弹出 SmartScreen 安全提示？</summary>
@@ -995,7 +1000,7 @@
           </details>
           <details class="faq-item">
             <summary data-i18n="q5">支持 macOS / Linux，或者想适配其他 AI 工具怎么办？</summary>
-            <div class="faq-body" data-i18n="a5">macOS 和 Linux 目前可以直接通过本页「立即在线试玩」或下载 690 KB 单文件离线版游玩全部游戏内容。如果你希望支持 macOS 原生菜单栏悬浮窗，或适配 Cursor、OpenCode、Gemini CLI 等工具，欢迎去 GitHub Issues 留言告诉我们！</div>
+            <div class="faq-body" data-i18n="a5">macOS 和 Linux 目前可以直接通过本页「立即在线试玩」或下载 691 KB 单文件离线版游玩全部游戏内容。如果你希望支持 macOS 原生菜单栏悬浮窗，或适配 Cursor、OpenCode、Gemini CLI 等工具，欢迎去 GitHub Issues 留言告诉我们！</div>
           </details>
         </div>
       </div>
@@ -1031,19 +1036,20 @@
           nav_features: "游戏特色",
           nav_download: "下载与试玩",
           nav_faq: "常见问题",
-          hero_badge: "v3.1 街角留影 · 免费开源 · 纯离线本地运行",
+          count_note: "按下载请求计次，含重复下载和测试。官网自 3.1.1 起统计，GitHub 含历史版本。数据会稍有延迟。",
+          hero_badge: "v3.1.1 街角留影 · 免费开源 · 可离线游玩",
           hero_lead: "把任务交给 AI 编程助手后，总有那么一两分钟无处安放。<br />来<strong>《候时小镇》</strong>钓一尾鱼、点一盏灯、养一座海岛——<strong>联动本机 AI 助手后，任务一完成或需要确认，游戏自动暂停收起</strong>，让你放心切回工作窗口。",
           cta_play: "立即在线试玩（免下载）",
-          cta_win: "下载 Windows 悬浮窗版（869 KB）",
-          sub_html: "下载单文件离线版（690 KB · 跨平台）",
+          cta_win: "下载 Windows 悬浮窗版（889 KB）",
+          sub_html: "下载单文件离线版（691 KB · 跨平台）",
           sub_pv: "看 78 秒实机宣传片",
           sub_src: "查看开源代码",
           pv_kicker: "78-SECOND TRAILER",
           pv_title: "78 秒看懂《候时小镇》",
-          pv_desc: "全程实机演示，可直接切换普通话旁白版与纯音乐无旁白版。",
-          pv_tip: "已压缩为 8.39 MB 轻享高清版，点击播放才加载流量",
+          pv_desc: "两版实机演示都保留了配乐和游戏音效，可以随时切换普通话旁白。",
+          pv_tip: "点击播放后加载视频",
           track_zh: "普通话旁白版",
-          track_silent: "纯音乐无旁白版",
+          track_silent: "无旁白版",
           feat_kicker: "WHY HARBOR LIGHT TOWN",
           feat_title: "为「随时可以切回工作」而生的海岛小世界",
           feat_desc: "不催促、不惩罚、不绑架进度，只把等待 AI 的碎片时间安放得更舒服一点。",
@@ -1059,7 +1065,7 @@
           f2_li1: "收到完成、待确认或异常事件时自动暂停游戏并收起提示，不抢焦点打断你的操作",
           f2_li2: "支持按需关闭 Codex 权限弹窗暂停开关，绝不代替用户授信或审批",
           f2_li3: "没有用这些工具也能完整游玩，内置 3/5 分钟倒计时和 10 秒「试提醒」模拟",
-          f2_privacy: "隐私承诺：全程本机运行，无需 API Key，不联网上传数据。接收器只在内存中识别事件类型，不保存提示词与对话正文，修改配置前自动留存 .bak 备份并支持一键解除关联。",
+          f2_privacy: "AI 提醒在本机处理，无需 API Key，不保存提示词或回复正文。Windows 版可向 GitHub 检查更新，存档和对话都留在本机。",
           f3_tag: "会回应你的小岛",
           f3_title: "用心看处处有回响，随手玩也毫无负担",
           f3_p1: "如果你愿意慢下来细看，会发现自己在岛上做过的每件事都留下了有逻辑的前后变化——帮街坊修好的舷梯、寄回旧岛的极光照片、升过级的屋檐与点亮的街灯，都会真切改变这座小岛的模样。",
@@ -1080,7 +1086,7 @@
           dl_win_p2: "AI 任务完成自动暂停、收起状态栏，赏景模式自动放大窗口",
           dl_win_p3: "随包附带全部 C# / HTML 源码与本机重新编译脚本",
           dl_win_btn: "直接下载 Windows 版",
-          dl_win_note: "需要 Windows x64、.NET Framework 4.8 与系统自带 Edge WebView2。解压后运行 Harbor.exe；因个人作品暂未购买商业签名，首次运行如遇 SmartScreen 提示，可点「仍要运行」或直接审计包内 source/ 源码自行编译。",
+          dl_win_note: "需要 Windows x64、.NET Framework 4.8 和 Edge WebView2。解压后运行 Harbor.exe，程序尚未签名。3.1.0 用户请先导出存档，退出后将新版解压到原位置。以后小镇会自动检查更新，点「下载并安装」再升级。",
           dl_web_title: "在线试玩 / 单文件离线版",
           dl_web_desc: "Windows、macOS、Linux 与手机浏览器通用，零安装、零后端，打开就能先逛一圈海岛。",
           dl_web_p1: "完整包含 3.1「街角留影」全部海域、小玩法、日记与剧情",
@@ -1088,18 +1094,18 @@
           dl_web_p3: "单文件 HTML 离线保存本地，进度可随时导出迁移到桌面版",
           dl_web_play: "立即在线试玩",
           dl_web_down: "下载离线单文件",
-          dl_web_note: "在线试玩进度保存在当前浏览器本地存储中；更换浏览器、清理缓存或转用 Windows 悬浮窗版前，可在游戏内「图鉴 → 迁移存档」一键导出备份。",
+          dl_web_note: "存档保存在当前浏览器。切换域名、网址协议、离线文件或设备前，请在「图鉴 → 迁移存档」导出备份，再到新位置导入。",
           faq_title: "常见问题",
           q1: "平时不用 AI 编程工具，也能完整玩这个游戏吗？",
           a1: "完全可以！所有 4 片海域、12 座以上岛屿、6 种小玩法、街坊故事回信与候时日记都不依赖 AI 工具。游戏底部也自带 3 分钟 / 5 分钟手动番茄钟倒计时，以及 10 秒「试提醒」按钮，当作轻松的桌面摸鱼或休息计时小游戏来玩一样合适。",
           q2: "关联 AI 工具会读取、保存或上传我的代码和聊天记录吗？",
-          a2: "不会。程序全程在你的电脑本机运行，不需要任何 API Key，也不会向外部发送请求。本机钩子接收器只在内存中识别事件状态（运行中 / 待确认 / 已结束 / 异常），绝不保存提示词与回复正文，传给窗口的只有工具名、状态和会话标识；写入配置前会自动生成 .bak 备份，在设置里可随时一键解除关联。",
+          a2: "小镇只在本机识别工具、会话和任务状态，不保存或上传代码和对话。修改已有配置前，会在原目录留下 .HarborLight-时间戳.bak 备份，里面可能有密钥。请勿分享。确认工具工作正常后，可手动删除不再需要的备份，解除关联时会保留这些文件。Windows 版每天最多自动向 GitHub 检查一次更新，可在「关联 AI」或「AI 设置」里的「检查更新」中关闭。",
           q3: "为什么 Windows 首次打开 Harbor.exe 会弹出 SmartScreen 安全提示？",
           a3: "因为这是个人免费开源项目，暂未购买价格较高的商业代码签名证书，Windows 对无签名的新程序都会默认弹出提示。为了让你完全放心，我们把全部 C# 宿主代码、单文件网页代码和一键重编脚本（source/重新编译.ps1）都直接放在压缩包和 GitHub 仓库里，欢迎随时查看源码或自己在本地编译运行。",
           q4: "先在网页在线试玩了一会儿，后面想换 Windows 悬浮窗版，存档会丢吗？",
           a4: "不会丢。在线网页版和 Windows 悬浮窗版各自独立保存进度，只需要在网页版里打开「图鉴 → 迁移存档」导出存档，再到 Windows 悬浮窗版导入即可无缝继续建设你的海岛。",
           q5: "支持 macOS / Linux，或者想适配其他 AI 工具怎么办？",
-          a5: "macOS 和 Linux 目前可以直接通过本页「立即在线试玩」或下载 690 KB 单文件离线版游玩全部游戏内容。如果你希望支持 macOS 原生菜单栏悬浮窗，或适配 Cursor、OpenCode、Gemini CLI 等工具，欢迎去 GitHub Issues 留言告诉我们！",
+          a5: "macOS 和 Linux 目前可以直接通过本页「立即在线试玩」或下载 691 KB 单文件离线版游玩全部游戏内容。如果你希望支持 macOS 原生菜单栏悬浮窗，或适配 Cursor、OpenCode、Gemini CLI 等工具，欢迎去 GitHub Issues 留言告诉我们！",
           ft_play: "在线试玩",
           ft_dl: "下载安装包",
           ft_gh: "GitHub 开源仓库",
@@ -1114,17 +1120,18 @@
           nav_features: "Features",
           nav_download: "Download",
           nav_faq: "FAQ",
-          hero_badge: "v3.1 Preview · Free & Open Source · 100% Offline",
+          count_note: "Download requests include repeats and tests. Site counts start with 3.1.1. GitHub includes previous versions. Figures may lag.",
+          hero_badge: "v3.1.1 Preview · Free & Open Source · Play Offline",
           hero_lead: "Waiting 1–3 minutes on an AI coding agent leaves an awkward gap.<br />Fish, light up streets, or build an island in <strong>Harbor Light Town</strong>—the moment your AI replies or asks for approval, <strong>the game auto-pauses and collapses</strong> so you can jump straight back to work.",
           cta_play: "Play Instantly in Browser",
-          cta_win: "Download Windows Widget (869 KB)",
-          sub_html: "Download Standalone Offline HTML (690 KB · Cross-platform)",
+          cta_win: "Download Windows Widget (889 KB)",
+          sub_html: "Download Standalone Offline HTML (691 KB · Cross-platform)",
           sub_pv: "Watch 78s Trailer",
           sub_src: "View Source on GitHub",
           pv_kicker: "78-SECOND TRAILER",
           pv_title: "See Harbor Light Town in 78 Seconds",
-          pv_desc: "Real gameplay footage. Switch between music-only and Mandarin voiceover tracks anytime.",
-          pv_tip: "Compact 8.39 MB 720p stream — only loads when you hit play",
+          pv_desc: "Both versions include music and in-game sounds. Switch Mandarin narration on or off at any time.",
+          pv_tip: "The video loads when you press play",
           track_zh: "Mandarin Voiceover",
           track_silent: "Music & SFX Only",
           feat_kicker: "WHY HARBOR LIGHT TOWN",
@@ -1142,7 +1149,7 @@
           f2_li1: "Auto-pauses and collapses cleanly on completion, approval prompt, or error—without stealing window focus",
           f2_li2: "Optional toggle for Codex permission-pause; never auto-approves anything on your behalf",
           f2_li3: "Works completely standalone too, with built-in 3/5-min focus timers and a 10-second test reminder",
-          f2_privacy: "Privacy Guarantee: 100% local & offline. No API keys, no telemetry. Hooks inspect event status in memory only—no prompts or replies are ever stored. Automatic .bak backups before editing configs, one-click unlink anytime.",
+          f2_privacy: "AI alerts work locally without API keys. The game does not store prompts or replies. The Windows widget can check GitHub for updates without sending saves or conversations.",
           f3_tag: "A Living Archipelago",
           f3_title: "Rewards Curiosity Without Ever Demanding It",
           f3_p1: "Look closely and you'll notice your actions leave logical, visible changes across the islands—repaired gangplanks, mailed aurora photos, remodeled roofs, and lit coastal lanterns all reshape your town over time.",
@@ -1163,7 +1170,7 @@
           dl_win_p2: "Auto-pause & collapse when AI replies, auto-expand in Scenic Mode",
           dl_win_p3: "Full C# host source, HTML source & local rebuild script included",
           dl_win_btn: "Download Windows ZIP",
-          dl_win_note: "Requires Windows x64, .NET Framework 4.8 & Microsoft Edge WebView2. Extract and run Harbor.exe. Because this indie build is unsigned, Windows SmartScreen may warn on first run—full source is included in source/ for inspection or local rebuilds.",
+          dl_win_note: "Requires Windows x64, .NET Framework 4.8 and Edge WebView2. Extract and run Harbor.exe (unsigned). On 3.1.0, export a save, quit the game and replace the files in the original folder once. Future updates are checked automatically and install only after you confirm.",
           dl_web_title: "Play Online / Standalone HTML",
           dl_web_desc: "Works on Windows, macOS, Linux, and mobile browsers. Zero install, single file.",
           dl_web_p1: "Includes every sea, mini-game, illustrated letter, and town diary feature",
@@ -1171,18 +1178,18 @@
           dl_web_p3: "Save locally offline and export/import saves to the Windows widget anytime",
           dl_web_play: "Play in Browser Now",
           dl_web_down: "Download Offline HTML",
-          dl_web_note: "Note: The in-game UI is currently in Simplified Chinese, though visuals and interactions are intuitive. Open an issue on GitHub if you'd like English UI prioritized!",
+          dl_web_note: "The game is in Simplified Chinese. Saves are local to the browser and address. Export via 图鉴 → 迁移存档 before changing domains, protocols, offline files or devices, then import at the new location.",
           faq_title: "Frequently Asked Questions",
           q1: "Can I play without any AI coding tools?",
           a1: "Yes! Every island, mini-game, letter, and diary feature works 100% standalone. Built-in 3-minute and 5-minute manual timers let you use it as a cozy break companion too.",
           q2: "Does linking AI tools read or upload my code and conversations?",
-          a2: "Never. Everything runs locally with zero API keys and zero network calls. The hook listener inspects event status in memory only, never stores prompts or replies, backs up edited configs as .bak files, and unlinks in one click.",
+          a2: "Alerts use only tool, session and task status information on your computer. Code and chats are never stored or uploaded by the game. Before changing an existing configuration, the widget keeps a .HarborLight-<timestamp>.bak copy alongside it. This file may contain keys. Keep it private and remove it manually when you no longer need it, even after unlinking. The Windows widget checks GitHub for updates at most once a day. You can turn this off under 关联 AI or AI 设置 → 检查更新.",
           q3: "Why does Windows SmartScreen warn when opening Harbor.exe?",
           a3: "Harbor.exe is a free indie open-source release without a commercial code-signing certificate. All C# host source, single-file HTML game source, and source/重新编译.ps1 are included so you can audit or compile it yourself.",
           q4: "Can I move my browser save to the Windows floating app later?",
           a4: "Yes. Browser and Windows saves are kept separate, and you can export/import your progress anytime via the in-game Archive → Save Migration panel.",
           q5: "What about macOS / Linux or other AI tools like Cursor?",
-          a5: "macOS and Linux users can play the complete game right now via Play Online or the 690 KB standalone HTML file. If you'd like a native macOS menu-bar host or hooks for Cursor, OpenCode, or Gemini CLI, let us know on GitHub Issues!",
+          a5: "macOS and Linux users can play the complete game right now via Play Online or the 691 KB standalone HTML file. If you'd like a native macOS menu-bar host or hooks for Cursor, OpenCode, or Gemini CLI, let us know on GitHub Issues!",
           ft_play: "Play Online",
           ft_dl: "Downloads",
           ft_gh: "GitHub Repository",
@@ -1198,7 +1205,7 @@
       const langToggle = document.getElementById("langToggle");
 
       function setVideoTrack(track, keepTime) {
-        const targetSrc = track === "silent" ? "./media/pv-silent.mp4" : "./media/pv-zh.mp4";
+        const targetSrc = track === "silent" ? "./media/pv-silent-3.1.1.mp4" : "./media/pv-zh-3.1.1.mp4";
         trackBtns.forEach(function (btn) {
           btn.classList.toggle("active", btn.getAttribute("data-track") === track);
         });
@@ -1218,7 +1225,37 @@
         }
       }
 
+      let downloadStats;
+      function renderStats(lang = currentLang) {
+        if (!downloadStats) return;
+        const zh = lang === "zh";
+        document.querySelectorAll("[data-count]").forEach(row => {
+          const key = row.dataset.count;
+          const parts = [];
+          for (const source of ["web", "github"]) {
+            const value = downloadStats[source]?.[key];
+            if (!Number.isSafeInteger(value) || value < 0) continue;
+            const label = source === "web" ? (zh ? "官网" : "Website") : "GitHub";
+            parts.push(label + (zh ? "下载 " : " ") + value.toLocaleString(zh ? "zh-CN" : "en-US") + (zh ? " 次" : value === 1 ? " download" : " downloads"));
+            if (source === "web") {
+              document.querySelectorAll('[data-package="' + key + '"]').forEach(link => {
+                link.href = "./get/" + key + "-3.1.1";
+              });
+            }
+          }
+          if (!parts.length) return;
+          row.textContent = parts.join("  ·  ");
+          row.hidden = false;
+          document.getElementById("countNote").hidden = false;
+        });
+      }
+      if (["houshitown.com", "www.houshitown.com"].includes(location.hostname)) {
+        fetch("./api/downloads", { credentials: "omit" }).then(r => r.ok ? r.json() : null)
+          .then(data => { downloadStats = data; renderStats(); }).catch(() => {});
+      }
+
       function applyLang(lang) {
+        renderStats(lang);
         currentLang = lang;
         const dict = i18n[lang];
         document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
