@@ -11,6 +11,7 @@ obj/
 
 # Editor and OS metadata
 .vs/
+node_modules/
 .vscode/
 .idea/
 *.user
