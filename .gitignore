@@ -1,0 +1,28 @@
+# Build outputs and local runtime files
+*.exe
+*.dll
+*.pdb
+*.exe.WebView2/
+bin/
+obj/
+*.log
+*.bak
+*.tmp
+
+# Editor and OS metadata
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
+.env.*
+
+# Local publishing materials. The public site includes its own docs/downloads/.
+/release-assets/
+/web-upload-only/
+/给Codex的发布指令.md
+/仓库元数据与Release说明.md
