@@ -16,7 +16,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly:AssemblyTitle("候时小镇")]
 [assembly:AssemblyDescription("群岛手记 · 桌面游戏与本地任务提醒")]
-[assembly:AssemblyVersion("3.1.1.0")]
+[assembly:AssemblyVersion("3.1.2.0")]
 [assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 internal sealed partial class Harbor : Form

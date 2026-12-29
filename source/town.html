@@ -1231,14 +1231,14 @@ footer .moveSave{margin-left:auto;padding:0 10px;border-right:1px solid #39516c;
  <p class="explain">选择工具并授权，小镇会自动设置任务提醒。</p>
  <div id="providers"></div>
  <div id="feedback" role="status">提醒只在本机处理。小镇不保存对话，也不会替你审批。</div>
- <label class="option"><span>Codex 请求权限时暂停</span><input type="checkbox" id="pausePermission" checked aria-describedby="permissionTip"></label>
- <p id="permissionTip">关闭后只在状态栏提示。任务结束时仍会暂停。</p>
+ <label class="option"><span>Codex 请求权限时暂停</span><input type="checkbox" id="pausePermission" aria-describedby="permissionTip"></label>
+ <p id="permissionTip">关闭时，每轮首次请求只在底栏提示 6 秒，不响铃。任务结束仍会暂停。</p>
  <label class="option"><span>收到提醒时收起窗口</span><input type="checkbox" id="autoFold" checked></label>
  <label class="option"><span>播放一声提示音</span><input type="checkbox" id="sound"></label>
  <div class="check"><button class="primary" id="try">模拟 10 秒任务</button><button class="light" id="guide">关联说明</button></div>
  <div id="tryReason" role="status" hidden></div>
  <p class="fineprint">保持小镇打开即可接收提醒，收起后也能用。</p>
- <div class="versionLine"><span>候时小镇 3.1.1 试玩版</span><button class="light" id="checkUpdate">检查更新</button></div>
+ <div class="versionLine"><span>候时小镇 3.1.2 试玩版</span><button class="light" id="checkUpdate">检查更新</button></div>
  </div>
 </section>
 <div id="deskShade" hidden></div>
@@ -7140,7 +7140,7 @@ function help(){
  '<h3>找一幅喜欢的画</h3><p>拼图里点“换图”直接切换，或从“画册”挑选。每幅拼到一半的位置独立保存，完整一轮有 12 幅。每幅首次拼好多得 1 木。新图在动手前可切换挑战，两种模式奖励相同，每幅图的首次奖励只领一次。点“原图”可以对照查看。</p>'+
  '<h3>接一船货</h3><p>点“消除”开始码头理货。横竖连在一起的同类货物，两件就能收。连收 4 件以上会留下道具，点道具可一次收走更多货物。点“换单”能选街坊订货、潮间拾贝、木箱装船或轻松装船。每种订单都能单独续玩，无倒计时，也不限步数。</p>'+
  '<h3>到水边钓一条鱼</h3><p>选鱼饵，点鱼影抛竿。浮漂沉下去、冒出叹号时，点一下提竿。按住收线，张力高时松手。打开鱼谱能查看每种鱼喜欢的水域和饵料。切走会暂停，回到原岛还能接着钓。</p>'+
- '<h3>放心离开</h3><p>切走或按 Esc 可以暂停。麦子会成熟，船只会到港，订单不会过期。点顶部资源栏右侧的“‹ 小镇”回到地图。点顶栏的“关联 AI”或“AI 设置”管理提醒。收到提醒时游戏会暂停。Codex 权限请求可改成只提示。可在图鉴中迁移网页版进度。</p>'+btn('close','回到小镇','btn full'));
+ '<h3>放心离开</h3><p>切走或按 Esc 可以暂停。麦子会成熟，船只会到港，订单不会过期。点顶部资源栏右侧的“‹ 小镇”回到地图。点顶栏的“关联 AI”或“AI 设置”管理提醒。任务结束时游戏会暂停。Codex 权限请求默认只在底栏短暂提示，也可开启暂停。可在图鉴中迁移网页版进度。</p>'+btn('close','回到小镇','btn full'));
 }
 function pause(){
  if(window.townBridge){window.townBridge.pause();return}
@@ -12035,9 +12035,35 @@ let alertMsg=null,compact=false,conf={},demoEnds=0, scheduled=null, demoTimer=0;
 function getPref(name,fallback){try{return localStorage.getItem('town.'+name)??fallback}catch{return fallback}}
 function setPref(name,value){try{localStorage.setItem('town.'+name,String(value))}catch{}}
 for(const name of ['autoFold','sound','pausePermission']){
-  el(name).checked=getPref(name,name==='sound'?'0':'1')==='1';
+  el(name).checked=getPref(name,name==='autoFold'?'1':'0')==='1';
   el(name).onchange=()=>setPref(name,el(name).checked?'1':'0');
 }
+// PermissionRequest is sent before review. It is not proof that a person must act.
+// Keep the hint separate from tasks so it never replaces a running session.
+let permissionHint=null;
+const hintedSessions=new Set();
+function hintPermission(key){
+  if(hintedSessions.has(key))return;
+  // A missed Stop (e.g. a cancelled session) must not grow the cache indefinitely.
+  if(hintedSessions.size>=128)hintedSessions.delete(hintedSessions.values().next().value);
+  hintedSessions.add(key);
+  permissionHint={key,until:Date.now()+6000};
+  updateStatus();
+}
+el('pausePermission').addEventListener('change',()=>{
+  permissionHint=null;
+  if(!el('pausePermission').checked){
+    for(const [key,msg] of inbox){
+      if(msg.phase!=='permission')continue;
+      inbox.delete(key);
+      tasks.delete(key);
+      hintedSessions.add(key);
+    }
+    if(alertMsg?.phase==='permission')alertMsg=[...inbox.values()].at(-1)||null;
+    sync();
+  }
+  updateStatus();
+});
 const shell=document.querySelector('.shell'),game=window.townGame;
 let localPause=false,deadline=Number(getPref('deadline','0'))||0;
 const paused=()=>!!(compact||localPause||alertMsg||!el('options').hidden);
@@ -12197,7 +12223,8 @@ function updateStatus(){
     remind(0);announce({key:'clock',title:'该回去看看了',sub:'定时提醒 · 游戏已暂停',bar:'该查看 AI 进度了',light:'alert'});return;
   }
   const all=[...tasks.values()],running=all.filter(t=>t.state==='running');
-  const first=running.at(-1),quiet=all.some(t=>t.state==='permission'&&t.quiet);
+  if(permissionHint&&permissionHint.until<=Date.now())permissionHint=null;
+  const first=running.at(-1),quiet=!!permissionHint;
   const linked=Object.entries(conf).filter(([k,v])=>v==='connected'&&(k!=='codex'||connectionCheck==='ready'||observed.has(k)));
   let title='候时小镇',sub='群岛手记 · 点击展开',bar=linked.length>1?'已关联 '+linked.length+' 个工具':linked.length?labelsAI[linked[0][0]]+' · 等待任务':conf.codex==='connected'?'Codex · 查看授权':'本地游玩',light='idle';
   if(deadline){bar='提醒 '+timeText(deadline);sub=bar;light='running'}
@@ -12209,7 +12236,7 @@ function updateStatus(){
     light='running';
   }
   if(quiet){
-    title=bar='Codex · 权限请求';sub='请到 Codex 查看审批状态';light='input';
+    title=bar='Codex · 已请求权限';sub='可能由 Codex 自动处理';light='input';
   }
   if(alertMsg){
     const others=inbox.size-1;
@@ -12228,7 +12255,9 @@ function updateStatus(){
   if((quiet||first&&first.tool!=='demo')&&!alertMsg)el('dismiss').hidden=false;
   el('dismiss').textContent=alertMsg?(inbox.size>1?'下一条':'知道了'):quiet?'知道了':'忽略状态';
   updateSettingsSignal(first||quiet,bar);
-  if(demoEnds||deadline)scheduled=setTimeout(updateStatus,400);
+  const refresh=demoEnds||deadline?400:Infinity;
+  const remaining=quiet?Math.max(0,permissionHint.until-Date.now()):Infinity;
+  if(quiet||demoEnds||deadline)scheduled=setTimeout(updateStatus,Math.min(refresh,remaining));
 }
 function showAlert(message){
   if(message)game.suspend();
@@ -12249,20 +12278,23 @@ function receive(tool,phase,session){
     if(!el('options').hidden)listTools();
   }
   const key=tool+'|'+session;
+  if(phase==='permission'){
+    // A delayed request must not replace an unread question, stop or error.
+    if(inbox.has(key))return;
+    if(!el('pausePermission').checked){hintPermission(key);return}
+  }else if(tool==='codex'){
+    hintedSessions.delete(key);
+    if(permissionHint?.key===key)permissionHint=null;
+  }
   if(tool!=='demo'&&demoEnds)stopDemo();
   if(phase==='running'){
-    if(tasks.get(key)?.state==='running')return;
+    if(tasks.get(key)?.state==='running'){updateStatus();return}
     tasks.set(key,{tool,state:phase});
     inbox.delete(key);
     if(alertMsg?.key===key)showAlert([...inbox.values()].at(-1)||null);
     updateStatus();return;
   }
   if(phase===inbox.get(key)?.phase)return;
-  if(phase==='permission'&&!el('pausePermission').checked){
-    if(inbox.has(key))return;
-    tasks.set(key,{tool,state:phase,quiet:true});
-    updateStatus();return;
-  }
   if(deadline)remind(0);
   if(needsAttention(phase))tasks.set(key,{tool,state:phase});else tasks.delete(key);
   const title=labelsAI[tool]+' · '+namesAI[phase],more=[...tasks.values()].filter(t=>t.state==='running').length;
@@ -12276,8 +12308,7 @@ function acknowledge(){
     inbox.delete(alertMsg.key);
     showAlert([...inbox.values()].at(-1)||null);
   }else{
-    const quiet=[...tasks].filter(([,t])=>t.quiet);
-    if(quiet.length)for(const [key] of quiet)tasks.delete(key);
+    if(permissionHint)permissionHint=null;
     else tasks.clear();
     updateStatus()
   }
@@ -12287,7 +12318,7 @@ function stopDemo(){
 }
 function demoRestriction(){
   if(alertMsg||deadline)return '请先查看已有提醒或取消定时，再试演示。';
-  if([...tasks.values()].some(t=>t.quiet))return '底栏还有权限提示。点“返回游戏”，再点“知道了”收起提示。';
+  if(permissionHint)return '底栏提示几秒后会自动消失，也可以返回游戏点“知道了”。';
   if([...tasks.values()].some(t=>t.tool!=='demo'))return '当前有任务正在运行。请等任务结束，或点“返回游戏”，再在底栏点“忽略状态”。';
   return '';
 }

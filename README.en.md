@@ -7,7 +7,7 @@
 **You wait for AI. The town waits for you.**
 
 A cozy, offline pixel-art island builder designed for the 1–5 minute gaps while your AI coding agent is running.  
-The instant **OpenAI Codex, Claude Code, Google Antigravity, or DeepSeek Harness** finishes or requests approval, the game **auto-pauses and collapses** so you can jump straight back to work — without ever losing a fish on the line or a half-finished puzzle.
+The instant **OpenAI Codex, Claude Code, Google Antigravity, or DeepSeek Harness** finishes a turn, the game **auto-pauses and collapses** so you can jump straight back to work — without ever losing a fish on the line or a half-finished puzzle.
 
 [Website & Play Online (houshitown.com)](https://houshitown.com) · [简体中文 README](./README.md) · [Quick Start](#quick-start) · [Download Release](https://github.com/LunarXuan/harbor-light-town/releases)
 
@@ -35,7 +35,7 @@ Waiting 1–3 minutes on an AI coding agent leaves an awkward gap:
 ## Highlights
 
 - **Local Hooks for 4 AI Coding Tools (No API Keys)**:
-  - **OpenAI Codex** (`hooks.json`: prompt submit, permission request, turn stop — never auto-approves on your behalf)
+  - **OpenAI Codex** (`hooks.json`: prompt submit, permission request, turn stop). By default, the first permission request per turn shows a silent six-second status hint. To pause instead, enable **Codex 请求权限时暂停** under **关联 AI** or **AI 设置**. Updates keep your choice. The game never approves requests for you.
   - **Claude Code** (`settings.json`: submit, approval, stop, and `StopFailure`)
   - **Google Antigravity** (`hooks.json`: model activity, idle stop, error/cancel)
   - **DeepSeek Harness (`dsh web`)** (`cordis.patch.yml` loading local `deepseek/harbor.mjs`)
@@ -60,7 +60,7 @@ Waiting 1–3 minutes on an AI coding agent leaves an awkward gap:
 
 #### Updating the Windows app
 
-**Upgrading from 3.1.0 to 3.1.1-preview requires one manual update.**
+**On 3.1.0, update manually once. You can go straight to the latest version.**
 
 1. Export your save under **图鉴 → 迁移存档** and store it outside the app folder.
 2. Download and extract the new Windows x64 ZIP from [Releases](https://github.com/LunarXuan/harbor-light-town/releases).

@@ -1,5 +1,7 @@
 // Shared by the two EdgeOne handlers. No account credentials are sent to the browser.
 export const assets = Object.freeze({
+  'windows-3.1.2': { platform: 'windows', file: 'harbor-light-town-v3.1.2-preview-Windows-x64.zip' },
+  'html-3.1.2': { platform: 'html', file: 'harbor-light-town-v3.1.2-preview.html' },
   'windows-3.1.1': { platform: 'windows', file: 'harbor-light-town-v3.1.1-preview-Windows-x64.zip' },
   'html-3.1.1': { platform: 'html', file: 'harbor-light-town-v3.1.1-preview.html' }
 });

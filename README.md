@@ -7,7 +7,7 @@
 **把等 AI 干活的几分钟，交给一座小岛。**
 
 一款专为「等 AI 编程助手跑任务的那几分钟」做的离线像素风海岛建设小游戏。  
-**联动你电脑上的 AI 助手后，任务一完成或需要确认，小镇就会自动暂停并收起，让你放心切回工作窗口；切回来时，刚才那一竿鱼、那块拼图还在原地等你。**
+**联动你电脑上的 AI 助手后，任务一完成，小镇就会自动暂停并收起，让你放心切回工作窗口；切回来时，刚才那一竿鱼、那块拼图还在原地等你。**
 
 [官网在线试玩 & 国内高速下载（houshitown.com）](https://houshitown.com) · [English README](./README.en.md) · [快速开始](#快速开始) · [GitHub Releases](https://github.com/LunarXuan/harbor-light-town/releases)
 
@@ -39,7 +39,7 @@ https://github.com/user-attachments/assets/98844e5a-050d-4a50-8b7d-718b8ca65f6c
 
 在 Windows 悬浮窗版中点击顶栏 **「关联 AI」**，即可基于各工具官方本机钩子（Hooks / 插件）接收状态提醒：
 
-- **OpenAI Codex**：通过本机 `hooks.json` 接收提交、权限请求（`PermissionRequest`）与本轮停止信号（不代替用户授信，且可在设置中关闭「权限请求时暂停」开关）
+- **OpenAI Codex**：通过本机 `hooks.json` 接收提交、权限请求（`PermissionRequest`）与本轮停止信号。默认每轮只在首次请求时无声提示 6 秒，不会暂停游戏。要逐次暂停，可在「关联 AI」或「AI 设置」中开启「Codex 请求权限时暂停」。升级会保留你手动选过的设置。小镇不会替你审批。
 - **Claude Code**：通过本机 `settings.json` 接收提交、审批、停止与 `StopFailure` 错误提醒
 - **Google Antigravity**：通过本机 `hooks.json` 接收模型调用、空闲停止、异常与取消状态
 - **DeepSeek Harness (`dsh web`)**：通过本机 `cordis.patch.yml` 自动加载随包附带的 `deepseek/harbor.mjs`
@@ -90,7 +90,7 @@ Windows 悬浮窗版和下载后的单文件网页版都可以离线游玩，无
 
 #### 更新 Windows 悬浮窗版
 
-**从 3.1.0 升级到 3.1.1-preview，需要手动更新一次。**
+**3.1.0 用户需要手动更新一次，可以直接安装最新版。**
 
 1. 在「图鉴 → 迁移存档」导出备份，存到程序目录以外。
 2. 从[官网](https://houshitown.com/#download)或 [GitHub Releases](https://github.com/LunarXuan/harbor-light-town/releases) 下载新版 Windows x64 ZIP，完整解压。
