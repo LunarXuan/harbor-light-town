@@ -13,910 +13,568 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://houshitown.com/" />
   <meta property="og:title" content="候时小镇 · 街角留影 — 把等 AI 干活的几分钟，交给一座小岛" />
-  <meta property="og:description" content="免费开源离线像素海岛小游戏：写代码等 AI 干活时钓会儿鱼、点亮一条街，联动本机 AI 助手后任务一完成自动暂停。支持网页即玩与不到 1MB 的 Windows 悬浮窗版。" />
+  <meta property="og:description" content="免费开源离线像素海岛小游戏：等 AI 干活时钓会儿鱼、点亮一条街，联动本机 AI 助手后任务一完成自动暂停。支持网页即玩与不到 1MB 的 Windows 悬浮窗版。" />
   <meta property="og:image" content="https://houshitown.com/media/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Harbor Light Town (候时小镇) — You Wait for AI, The Town Waits for You" />
+  <meta name="twitter:title" content="Harbor Light Town (候时小镇) — An island for the wait between AI tasks" />
   <meta name="twitter:description" content="A <1MB offline pixel-art island game that auto-pauses the moment Codex, Claude Code, Antigravity, or DeepSeek Harness replies." />
   <meta name="twitter:image" content="https://houshitown.com/media/og-card.png" />
 
   <style>
-    :root {
-      --bg-deep: #091122;
-      --bg-mid: #101d38;
-      --bg-card: rgba(17, 30, 56, 0.78);
-      --bg-card-solid: #12203b;
-      --border-soft: rgba(246, 211, 134, 0.16);
-      --border-strong: rgba(246, 211, 134, 0.36);
-      --text-main: #f3f6fc;
-      --text-muted: #a9b9d6;
-      --text-dim: #7c90b5;
-      --gold: #f5c96b;
-      --gold-bright: #ffe194;
-      --gold-text: #1b1305;
-      --coral: #e78a7c;
-      --teal: #6bc7c2;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-card: 0 20px 50px rgba(3, 8, 20, 0.48);
-      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
+@font-face{font-family:Town;src:url("./media/town-title.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{
+  color-scheme:dark;--night:#09162c;--deep:#061124;--panel:#122645;--ink:#fff4dc;--gold:#ffda8c;--teal:#88e4cd;
+  --muted:#bdcce4;--dim:#a3b7d4;--rule:#acc9ee2e;--serif:"Noto Serif SC","STSong","Songti SC","SimSun",Georgia,serif;
+  --nav:74px;--width:min(1160px,86vw);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav);background:var(--night);color:var(--ink)}
+body,h1,h2,h3,p,figure{margin:0}
+body{font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;background:linear-gradient(#09162c 20%,#0e203e 45%,#09162c 65%,#09172b)}
+a{color:inherit;text-decoration:none}
+button{padding:0;color:inherit;border:none;cursor:pointer;background:none;font:inherit}
+button:disabled{cursor:default}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{transition:background .2s,color .2s,transform .2s,border-color .2s}
+:focus-visible{outline:3px solid #7ffbe3;outline-offset:4px}
+img,video{max-width:100%;display:block}
+svg{flex:none;display:block}
+[hidden]{display:none!important}
+.skip{position:fixed;left:12px;top:-100px;padding:10px;background:#111c33;z-index:100}
+.skip:focus{top:12px}
+.wrap{width:var(--width);margin-inline:auto}
+.topbar{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#07152f99,transparent);transition:background .2s}
+.topbar.scrolled,.topbar:has(.open){background:#08162ef2;box-shadow:0 1px var(--rule);backdrop-filter:blur(12px)}
+.bar,.brand,.nav-actions,#links,.github,#langToggle,.hero-buttons,.hero-notes,.hero-notes a,.edition,.kicker,.widget-title,.sim-buttons,.status,.tabs,.tabs button,.video-bar,.track-switch,.text-btn,.dl-head,.dl-actions,.footer-links,footer .wrap{display:flex;align-items:center}
+.bar{height:var(--nav);width:min(1320px,90vw);justify-content:space-between;gap:20px}
+.brand{color:var(--ink);font:700 22px Town,var(--serif);letter-spacing:.05em;gap:10px;white-space:nowrap}
+.brand .sprite{width:34px;filter:drop-shadow(0 2px 5px #040c21aa)}
+#links{gap:clamp(22px,2.9vw,46px);font-size:15px;letter-spacing:.025em;color:#eef4ff}
+#links a,.nav-actions a,.nav-actions button{padding-block:9px}
+#links a{position:relative}
+#links a::after{content:"";position:absolute;inset:auto 50% 1px;height:2px;background:var(--gold);transition:inset .2s}
+#links a:hover::after{inset-inline:25%}
+#links a:hover,.nav-actions :is(a,button):hover,.footer-links a:hover,.hero-notes a:hover,.text-btn:hover{color:var(--gold)}
+.nav-actions{gap:19px;color:#f0f5ff;font-size:15px}
+.github,#langToggle,.text-btn{gap:8px}
+#langToggle{position:relative;font-weight:600;font-size:14px;padding-left:19px}
+#langToggle::before{position:absolute;content:"";inset:30% auto 30% 0;width:1px;background:#bed6f062}
+#langToggle svg{width:18px}
+#menu{display:none}
+.hero{position:relative;min-height:626px;height:55.5vw;isolation:isolate;display:flex;align-items:center;padding-top:4.2vw}
+.hero picture,.hero::after,.starlight{position:absolute;inset:0;pointer-events:none}
+.hero picture{z-index:-3;overflow:hidden}
+.panorama{height:100%;width:100%;object-fit:fill}
+.hero::after{content:"";z-index:-2;background:linear-gradient(to top,var(--night) 0%,#09162c27 7%,transparent 12%),linear-gradient(90deg,#04122b96,#06163462 30%,transparent 48%)}
+.hero-body{margin-left:7.7vw;width:38vw;position:relative;color:#fdf2d6}
+.edition{width:fit-content;gap:16px;color:#ffd88d;font-size:clamp(15px,1.28vw,28px);font-weight:600;letter-spacing:.52em;margin-bottom:1vw}
+.edition span{margin-right:-.52em}
+.edition i{display:block;position:relative;width:3.8vw;height:1px;background:linear-gradient(90deg,#ffd79040,#ffd790)}
+.edition i:last-child{transform:scaleX(-1)}
+.edition i::after,.kicker::after{content:"";position:absolute;right:-2px;top:-2.5px;width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
+h1{position:relative;font:700 7.37vw/1.23 Town,var(--serif);letter-spacing:.04em;margin:0 0 1.05vw -.055em;color:#ffe9af;background:linear-gradient(#fff9de 14%,#ffeec3 58%,#ffc271);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #522f4270) drop-shadow(0 6px 18px #04102877)}
+.tagline{font-weight:600;font-size:clamp(16px,1.71vw,44px);letter-spacing:.03em;white-space:nowrap;text-shadow:0 2px 8px #091023}
+.intro{font-size:clamp(14px,1.15vw,30px);line-height:1.94;margin:1.32vw 0 2.1vw;letter-spacing:.021em;color:#e0eaff;text-shadow:0 2px 6px #091023}
+html:lang(en) .brand{font:700 21px Georgia,serif;letter-spacing:0}
+html:lang(en) h1{font:700 5.6vw/.97 Georgia,serif;letter-spacing:-.045em;width:7em;margin:1.2vw 0 1.45vw -.04em;text-wrap:balance}
+html:lang(en) .tagline{font:500 1.52vw/1.4 Georgia,serif;letter-spacing:0;white-space:normal}
+html:lang(en) .intro{max-width:33vw;line-height:1.6}
+html:lang(en) .edition{font-size:clamp(12px,1vw,23px);letter-spacing:.15em;text-transform:uppercase}
+.btn{font-weight:650;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:.55em;line-height:1.4;padding:13px 20px;min-height:48px;border:1px solid transparent;border-radius:10px;text-align:center}
+.btn svg{width:1.24em;height:1.24em}
+.btn:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.075)}
+.btn:not(:disabled):active{transform:translateY(1px)}
+.gold{color:#2e2130;background:linear-gradient(#ffe398,#ffca75);border-color:#ffe3a5;box-shadow:0 3px #b37443,0 8px 24px #040b214d,inset 0 1px #fff1b7}
+.secondary{color:#fff4dd;background:#152747d9;border-color:#a7c6ea80;box-shadow:0 3px #08152e88}
+.secondary:hover{border-color:#f6d999;background:#253957}
+.hero-buttons{gap:1vw}
+.hero-buttons .btn{font-size:clamp(15px,1.26vw,32px);padding:1em 1.55em;border-radius:.62em}
+.hero-buttons .gold{min-width:10.9vw}
+.hero-notes{gap:1.16vw;font-size:clamp(13px,1vw,24px);color:#c8d6ed;margin-top:1.68vw}
+.hero-notes i{height:1em;width:1px;background:#9cb8e262}
+.hero-notes a{gap:.55em;padding-block:5px;color:#fff2d7}
+.hero-notes svg{width:1.32em}
+.down{position:absolute;bottom:1.55vw;left:50%;transform:translateX(-50%);font-size:13px;color:#e2ebfd;letter-spacing:.12em;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;text-shadow:0 2px 4px #02112e}
+.down svg{color:var(--gold)}
+.down:hover{color:var(--gold)}
+.starlight{z-index:-1}
+.starlight i{position:absolute;left:43%;top:16%;width:10px;aspect-ratio:1;background:#fffadc;clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);animation:shine 4s ease infinite}
+.starlight i:nth-child(2){left:72%;top:24%;animation-delay:-2.2s}
+.starlight i:nth-child(3){left:60%;top:34%;animation-delay:-.9s;width:7px}
+.starlight i:nth-child(4){left:5%;top:39%;animation-delay:-1.6s}
+.starlight i:nth-child(5){left:92%;top:18%;animation-delay:-2.6s;width:8px}
+@keyframes shine{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
+#beacon{position:absolute;left:46.15%;top:46%;width:max(44px,4.5vw);height:max(48px,5vw);transform:translate(-50%,-50%);border-radius:50%}
+#beacon span,#beacon::after{position:absolute;content:"";left:50%;top:50%;width:14px;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);transition:.3s;pointer-events:none}
+#beacon span{box-shadow:0 0 21px 9px #ffb93e8c;background:#ffdf728c}
+#beacon::after{left:calc(50% - 3.13vw);top:calc(50% + 10.53vw)}
+#beacon:hover span{background:#fff9ce;box-shadow:0 0 30px 14px #ffc74ea0}
+#beacon.flash span{animation:flash .55s ease 2}
+#beacon.flash::after{animation:flash .55s 1.2s ease 2}
+@keyframes flash{50%{box-shadow:0 0 6px 4px #ffffd4,0 0 30px 12px #ffe56f;background:#fff}}
+.block{padding:clamp(68px,7vw,120px) 0;position:relative}
+.block+.block::before{content:"";position:absolute;top:0;left:50%;width:var(--width);transform:translateX(-50%);height:1px;background:linear-gradient(90deg,transparent,var(--rule) 25% 75%,transparent)}
+.kicker{width:fit-content;position:relative;color:var(--gold);letter-spacing:.15em;font-weight:600;font-size:14px;gap:10px}
+.kicker .sprite{width:25px}
+.kicker::after{position:static;width:5px;height:5px;margin-left:8px}
+.heading{text-align:center;margin-bottom:34px}
+.heading .kicker{margin:auto}
+.heading .kicker::after{display:none}
+h2{font-size:clamp(30px,2.75vw,44px);letter-spacing:.015em;line-height:1.43;margin-top:12px;text-wrap:balance}
+h3{font-size:22px;line-height:1.45}
+.heading p,.try-info p,.feature-copy p,.dl-desc{color:var(--muted);margin-top:14px}
+.small-note,.count-note,.dl-footnote{color:var(--dim);font-size:14px;line-height:1.8}
+#demo{background:radial-gradient(ellipse at 75% 55%,#122e544d,transparent 57%)}
+.try{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto auto;align-items:end;column-gap:7%;max-width:1070px}
+.try-info{grid-area:1/1}
+.try-info p{font-size:17px;max-width:26em}
+.try-actions{grid-area:2/1;align-self:start}
+.sim-buttons{margin:26px 0 20px;gap:12px}
+.sim-buttons button:disabled{opacity:.55}
+#effect{font-size:15px;line-height:1.85;min-height:5.55em;color:var(--teal)}
+.try-actions .small-note{padding-top:14px;border-top:1px solid var(--rule)}
+.widget{width:min(100%,438px);grid-area:1/2/3;place-self:center;background:#101f36;border:1px solid #527190;border-radius:18px;overflow:hidden;box-shadow:0 24px 64px #030b1e66,0 0 90px #216caa18,inset 0 1px #7197a352}
+.widget-title{gap:8px;font-size:17px;line-height:1.4;font-weight:600;padding:8px 17px}
+.widget-title .sprite{width:24px}
+#score{color:var(--teal);font-size:14px;margin-left:auto;font-variant-numeric:tabular-nums}
+#reset{display:flex;align-items:center;gap:5px;margin-left:6px;font-size:13px;color:var(--muted);min-height:36px}
+#reset svg{width:15px}
+.board-area{position:relative;background:#11213a}
+#shore{width:100%;height:auto;image-rendering:pixelated}
+#circuit{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:14px max(18px,6%)}
+.tile{aspect-ratio:1;position:relative;display:grid;place-items:center;min-width:0;background:#243f5d;color:#96b2c9;border-radius:8px;box-shadow:inset 0 1px #bddef22b}
+.tile svg{position:absolute;width:100%;height:100%;inset:0}
+.tile .hp-wire{fill:none;stroke-linejoin:round;transition:transform .18s ease}
+.tile .hp-sun,.tile .sprite{width:69%;height:69%;inset:15.5%;filter:drop-shadow(0 1px 3px #110c27aa)}
+.tile.lit{background:#484250;color:#ffcf70}
+.tile.lit .hp-wire,.tile.lit .sprite{filter:drop-shadow(0 0 4px #ffb45088)}
+.tile:not(.lit) .sprite{filter:grayscale(.85) brightness(.8)}
+button.tile:not(:disabled):hover{box-shadow:inset 0 0 0 2px #ffe291}
+#pause{position:absolute;inset:0;background:#06142be8;display:flex;align-items:center;justify-content:center;gap:8px;flex-direction:column;backdrop-filter:blur(2px);text-align:center}
+#pause>.sprite{width:42px}
+#pause strong{font-size:20px}
+#pause>span{color:var(--muted);font-size:15px}
+#pause .btn{margin-top:10px}
+.status{gap:10px;color:var(--teal);background:#0b1b30;min-height:46px;font-size:15px;padding:8px 18px}
+.status i{width:8px;height:8px;background:currentColor;box-shadow:0 0 10px currentColor;border-radius:50%;flex:none}
+.widget:not([data-state="playing"]) .status{color:var(--gold)}
+.tabs{justify-content:center;gap:clamp(14px,5vw,72px);border-bottom:1px solid var(--rule);margin-bottom:38px}
+.tabs button{gap:10px;position:relative;color:var(--muted);padding:4px 5px 16px;white-space:nowrap;font-weight:600;font-size:17px}
+.tabs .sprite{width:26px}
+.tabs button[aria-pressed="true"],.tabs button:hover{color:var(--gold)}
+.tabs button[aria-pressed="true"]::after{content:"";background:var(--gold);height:3px;position:absolute;bottom:-1px;left:0;right:0}
+.feature-row{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:5%;min-height:380px}
+.feature-media{grid-area:1/1}
+.feature-copy{font-size:15px;color:#d6e1f5}
+.feature-copy h3{font-size:clamp(22px,1.8vw,30px);color:var(--ink)}
+.feature-copy p{margin-top:11px}
+.feature-list,.dl-points{list-style:none;margin:17px 0 0;padding:0}
+.feature-list li,.dl-points li{padding-left:20px;position:relative;margin:7px 0}
+.feature-list li::before,.dl-points li::before{content:"";width:6px;height:6px;background:#74d8c2;position:absolute;left:2px;top:.77em;transform:rotate(45deg)}
+.privacy-note{font-size:14px;color:var(--teal);padding-top:10px}
+.zoomable{display:block;position:relative;cursor:zoom-in;border-radius:13px;width:100%;overflow:hidden;background:#0c1b30}
+.zoomable img{width:100%;height:auto;transition:transform .35s}
+.zoomable:hover img{transform:scale(1.025)}
+.zoomable span{position:absolute;bottom:10px;right:10px;background:#07172acc;color:white;border:1px solid #f5f3d333;border-radius:8px;padding:6px}
+.zoomable span svg{width:16px;height:16px}
+.media-pair{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.gif-box{width:108px;text-align:center;font-size:12px;color:var(--muted)}
+.gif-cap{margin-top:6px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.gallery-item img{aspect-ratio:1.78;object-fit:cover}
+.gallery-item figcaption{color:var(--muted);text-align:center;margin-top:10px;font-size:15px}
+.film{max-width:990px}
+.video-card{border-radius:16px;background:#101f3b;overflow:hidden;border:1px solid var(--rule);box-shadow:0 22px 44px #040c1c33}
+.video-player{width:100%;aspect-ratio:16/9;background:var(--deep);object-fit:contain}
+.video-bar{justify-content:space-between;padding:12px 20px;gap:6px}
+.text-btn{color:var(--muted);padding:6px 0;font-size:14px}
+.track-switch{background:#07152c;border-radius:9px;padding:4px}
+.track-switch button{padding:6px 16px;font-size:14px;color:var(--muted);border-radius:6px}
+.track-switch button[aria-pressed="true"]{background:#2a4260;color:var(--ink)}
+.film .small-note,.count-note{margin-top:18px;text-align:center}
+.download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.dl-card{display:flex;flex-direction:column;padding:clamp(22px,2.3vw,38px);border:1px solid var(--rule);border-radius:16px;background:linear-gradient(145deg,#162c48,#0f213b)}
+.featured{border-color:#e1be795c}
+.dl-head{justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dl-count{color:var(--teal);font-size:14px;margin-top:8px}
+.size-badge{font:14px Consolas,monospace;color:var(--gold);white-space:nowrap}
+.dl-points{flex:1;color:#dce6f9;font-size:15px;margin:12px 0 20px}
+.dl-actions{gap:10px;flex-wrap:wrap}
+.dl-actions a{flex:1;padding-inline:10px;white-space:nowrap;font-size:15px}
+.dl-footnote{margin-top:18px;font-size:13px;min-height:5.4em}
+.faq-list{max-width:880px;margin:auto}
+.faq-item{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:22px/1 monospace;color:var(--gold)}
+details[open] summary::after{content:"−"}
+.faq-body{color:var(--muted);font-size:15px;padding:0 28px 22px 0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);background:#08152a}
+footer .wrap{justify-content:space-between;gap:20px;padding-block:36px}
+.footer-links{gap:24px;color:var(--muted);font-size:14px}
+dialog{background:transparent;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;color:#fff}
+dialog[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+dialog::backdrop{background:#030c1bf2}
+body:has(dialog[open]){overflow:hidden}
+dialog img{max-height:80dvh;max-width:94vw;object-fit:contain}
+dialog p{font-size:14px}
+#lightboxClose{position:absolute;top:12px;right:18px;width:44px;height:44px;background:#243957;border-radius:100%;font-size:32px;line-height:1}
+@media(min-width:1900px){.bar{width:86vw}.topbar{height:88px}.bar{height:88px}}
+@media(max-width:1128px) and (min-width:821px){
+  .hero{height:62vw;min-height:550px}
+  .hero-body{margin-left:5.5vw;width:40vw}
+  .intro{font-size:1.38vw}
+  .hero-buttons .btn{font-size:14px;padding:13px 16px}
+  .hero-notes{font-size:12px}
+  .tagline{font-size:1.88vw}
+  html:lang(en) .hero-buttons .btn{padding-inline:12px}
+  html:lang(en) .intro{font-size:14px;max-width:36vw}
+  #beacon::after{top:calc(50% + 12vw)}
+  #links{font-size:14px;gap:18px}
+  .bar{width:94vw}.brand{font-size:19px}
+  .nav-actions{gap:10px}
+  #langToggle{padding-left:10px}
+  .try{column-gap:4%}
+  .sim-buttons .btn{font-size:14px;padding-inline:15px}
+  .feature-row{grid-template-columns:1.1fr 1fr}
+  .gif-box{width:80px}
+}
+@media(max-width:960px){
+  :root{--width:90vw;--nav:64px}
+  .github span{display:none}
+  .nav-actions{gap:12px}
+  .bar{width:92vw}
+  #langToggle{padding-left:0}
+  #langToggle::before{display:none}
+  #menu{display:grid;place-items:center;min-width:32px}
+  #menu svg{width:24px}
+  #links{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:0;background:#091831fc;padding:8px 5vw 18px;border-bottom:1px solid #456382}
+  #links.open{display:flex}
+  #links a{width:100%;padding:12px 2px;border-top:1px solid var(--rule)}
+  #links a::after{display:none}
+  footer .wrap{flex-direction:column}
+}
+@media(max-width:820px){
+  .hero{display:block;height:auto;min-height:0;padding:calc(var(--nav) + 38px) 0 84vw;text-align:center;background:linear-gradient(#091940,#0c2353);overflow:hidden}
+  .hero picture{top:auto;height:133.33vw;mask-image:linear-gradient(transparent,#000 18%);z-index:0}
+  .hero::after{z-index:0;background:linear-gradient(to top,var(--night),transparent 11%)}
+  .hero-body{margin:0 auto;width:94%;z-index:1}
+  .starlight{z-index:0}
+  .edition,.hero-buttons,.hero-notes{justify-content:center;margin-inline:auto}
+  .edition{font-size:15px;margin-bottom:6px}
+  .edition i{width:60px}
+  h1{font-size:clamp(62px,15.4vw,96px);margin:0 0 8px}
+  .tagline{font-size:clamp(16px,4.1vw,24px);letter-spacing:0}
+  .intro{font-size:clamp(14px,3.3vw,18px);margin:14px auto 23px;line-height:1.85;letter-spacing:0}
+  .hero-buttons{gap:12px}
+  .hero-buttons .btn{font-size:16px;padding:14px 20px}
+  .hero-notes{margin:18px 0 0;gap:14px;font-size:13px}
+  .down{bottom:3vw;letter-spacing:.04em;font-size:12px}
+  #beacon{left:10.25%;top:auto;bottom:66.9vw;transform:translate(-50%,50%)}
+  #beacon::after{left:calc(50% - 5.6vw);top:calc(50% + 15.6vw)}
+  html:lang(en) .edition{font-size:12px}
+  html:lang(en) h1{width:auto;font-size:clamp(44px,10vw,72px);line-height:1.1;margin:14px auto 12px}
+  html:lang(en) .tagline{font-size:clamp(16px,4vw,22px)}
+  html:lang(en) .intro{font-size:15px;max-width:430px;line-height:1.65;padding:0 8px}
+  .block{padding:60px 0}
+  .try{display:flex;flex-direction:column;text-align:center;gap:24px}
+  .try-info,.try-actions{width:100%}
+  .try-info p{margin-inline:auto;max-width:30em;font-size:16px}
+  .kicker{margin:auto;font-size:13px}
+  .kicker::after{display:none}
+  .sim-buttons{justify-content:center;margin:0 0 14px}
+  #effect{min-height:0;max-width:420px;margin:0 auto 12px}
+  .try-actions .small-note{max-width:430px;margin:auto}
+  .feature-row{display:flex;flex-direction:column;gap:23px;min-height:0}
+  .feature-media,.feature-copy{width:100%}
+  .feature-media{order:-1}
+  .tabs{margin-bottom:25px}
+  .gallery-grid{gap:14px}
+  .gallery-item figcaption{font-size:13px}
+  .gallery-item .zoomable span{display:none}
+  .download-grid{grid-template-columns:1fr}
+  .dl-footnote{min-height:0}
+  .heading{margin-bottom:24px}
+  footer .wrap{gap:14px}
+}
+@media(max-width:540px){
+  :root{--width:89.5vw;--nav:60px}
+  .brand{font-size:19px;gap:7px}
+  .brand .sprite{width:28px}
+  .nav-actions{gap:15px}
+  .nav-actions svg{width:19px}
+  .nav-actions>*{min-height:40px}
+  #langToggle{gap:5px}
+  .bar{width:90vw;gap:4px}
+  html:lang(en) .brand{font-size:16px}
+  html:lang(en) .nav-actions{gap:10px}
+  .hero{padding:calc(var(--nav) + 32px) 0 85vw}
+  .hero-buttons .btn{font-size:15px;padding:12px 18px}
+  .hero-buttons .btn svg{width:18px}
+  .down{bottom:3px}
+  h2{font-size:26px}
+  .block{padding:48px 0}
+  .try{gap:18px}
+  .try-info p,.heading p{font-size:15px;margin-top:10px}
+  .widget-title{font-size:15px;padding:6px 12px;gap:6px}
+  #score,.status{font-size:13px}
+  .status{min-height:40px;padding:8px 14px}
+  .widget{max-width:380px}
+  .sim-buttons{gap:10px}
+  .sim-buttons .btn{padding:12px 16px;font-size:14px}
+  .tabs{gap:0;justify-content:space-between}
+  .tabs button{font-size:14px;gap:5px;padding:3px 1px 12px}
+  .tabs .sprite{width:21px}
+  .gallery-grid{gap:10px;margin-top:26px}
+  .gallery-item figcaption{font-size:12px;line-height:1.55}
+  .gallery-item .zoomable{border-radius:7px}
+  .gallery-item img{aspect-ratio:1.25}
+  .gif-box{width:74px}
+  .gif-cap{font-size:10px}
+  .video-bar{padding:8px 10px}
+  .text-btn,.track-switch button{font-size:12px}
+  .track-switch button{padding:7px 9px}
+  .text-btn{gap:4px}
+  .text-btn svg{width:15px}
+  .dl-card{padding:20px}
+  .dl-actions a{font-size:14px}
+  .dl-head h3{font-size:19px}
+  .dl-points,.dl-desc,.faq-body{font-size:14px}
+  .size-badge{font-size:12px}
+  .footer-links{flex-wrap:wrap;justify-content:center;gap:10px 16px;font-size:13px}
+  html:lang(en) .hero-buttons .btn{font-size:14px;padding-inline:13px}
+  html:lang(en) .sim-buttons .btn{padding-inline:10px}
+  html:lang(en) .tabs button{font-size:13px}
+  html:lang(en) .tabs .sprite{width:18px}
+}
+@media(max-width:380px){
+  .tagline{font-size:4.08vw}
+  .intro{font-size:13px}
+  .hero-buttons .btn{font-size:14px;padding:11px 13px}
+  .nav-actions{gap:9px}
+  #langToggle svg{display:none}
+  html:lang(en) .sim-buttons svg{display:none}
+  .sim-buttons .btn{padding-inline:11px}
+  .tabs .sprite{width:18px}
+}
+.down{z-index:2}
+html:lang(en) h1{padding-bottom:.14em;margin-bottom:.6vw}
+@media(min-width:821px) and (max-width:1128px){
+  .hero{min-height:0;height:57vw}
+  #beacon::after{top:calc(50% + 10.8vw)}
+  .hero-notes{margin-top:1vw}
+  .hero-buttons .btn{font-size:clamp(13px,1.45vw,15px)}
+}
+@media screen and (max-width:820px){
+  #beacon{z-index:1}
+  .starlight i:nth-child(n+3){display:none}
+  .starlight i:first-child{top:16%;left:7%}
+  .starlight i:nth-child(2){top:18%;left:91%}
+  .down{color:#e1e9fb;bottom:1.4vw}
+  .hero-notes{color:#e1ebff;text-shadow:0 1px 4px #081a36,0 1px 9px #081a36}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #beacon.flash span,#beacon.flash::after{background:var(--gold);box-shadow:0 0 14px 8px #ffe283}
+  .gif-box{display:none}
+  .media-pair{grid-template-columns:1fr}
+}
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      color: var(--text-main);
-      background:
-        radial-gradient(1200px 600px at 80% -10%, rgba(231, 138, 124, 0.16), transparent 60%),
-        radial-gradient(900px 520px at 15% 10%, rgba(107, 199, 194, 0.10), transparent 55%),
-        radial-gradient(1000px 700px at 50% 100%, rgba(245, 201, 107, 0.08), transparent 65%),
-        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #0a1428 100%);
-      background-attachment: fixed;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* 轻微星空质感层（零外链纯 CSS） */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 240, 200, 0.55), transparent),
-        radial-gradient(1px 1px at 28% 9%, rgba(255, 255, 255, 0.45), transparent),
-        radial-gradient(1.5px 1.5px at 44% 24%, rgba(255, 232, 180, 0.4), transparent),
-        radial-gradient(1px 1px at 66% 12%, rgba(255, 255, 255, 0.5), transparent),
-        radial-gradient(1.5px 1.5px at 84% 21%, rgba(255, 232, 180, 0.45), transparent),
-        radial-gradient(1px 1px at 91% 38%, rgba(255, 255, 255, 0.35), transparent),
-        radial-gradient(1px 1px at 19% 62%, rgba(255, 240, 200, 0.3), transparent),
-        radial-gradient(1.5px 1.5px at 76% 74%, rgba(255, 240, 200, 0.35), transparent);
-      opacity: 0.7;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img, video { display: block; max-width: 100%; }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      width: min(1120px, calc(100% - 32px));
-      margin: 0 auto;
-    }
-
-    /* 顶栏 */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(9, 17, 34, 0.78);
-      border-bottom: 1px solid rgba(246, 211, 134, 0.12);
-    }
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--gold-bright);
-    }
-    .brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      image-rendering: pixelated;
-      box-shadow: 0 0 0 1px rgba(245, 201, 107, 0.35);
-    }
-    .brand-sub {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-dim);
-      letter-spacing: 0.02em;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-    .nav-links a:hover { color: var(--gold-bright); }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, transform 0.15s;
-    }
-    .pill-btn:hover {
-      background: rgba(245, 201, 107, 0.14);
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    /* 首屏 Hero */
-    .hero {
-      padding: 36px 0 42px;
-      text-align: center;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      color: var(--gold-bright);
-      background: rgba(245, 201, 107, 0.11);
-      border: 1px solid rgba(245, 201, 107, 0.28);
-      margin-bottom: 18px;
-    }
-    .hero-badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
-    }
-    .hero-poster-wrap {
-      position: relative;
-      max-width: 960px;
-      margin: 0 auto 26px;
-      border-radius: 22px;
-      padding: 6px;
-      background: linear-gradient(135deg, rgba(245, 201, 107, 0.35), rgba(107, 199, 194, 0.18), rgba(231, 138, 124, 0.28));
-      box-shadow: 0 28px 70px rgba(3, 8, 20, 0.65), 0 0 60px rgba(245, 201, 107, 0.08);
-    }
-    .hero-poster {
-      width: 100%;
-      border-radius: 17px;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      cursor: zoom-in;
-    }
-    .hero-lead {
-      max-width: 720px;
-      margin: 0 auto 24px;
-      font-size: 17px;
-      color: var(--text-muted);
-    }
-    .hero-lead strong { color: var(--text-main); font-weight: 600; }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 14px 26px;
-      border-radius: 13px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      color: var(--gold-text);
-      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
-      box-shadow: 0 10px 28px rgba(245, 201, 107, 0.28);
-    }
-    .btn-primary:hover {
-      box-shadow: 0 14px 34px rgba(245, 201, 107, 0.4);
-    }
-    .btn-secondary {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(246, 211, 134, 0.34);
-    }
-    .btn-secondary:hover {
-      background: rgba(245, 201, 107, 0.14);
-      border-color: var(--gold);
-    }
-    .btn-ghost {
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.03);
-      border-color: rgba(255, 255, 255, 0.14);
-      padding: 11px 18px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .btn-ghost:hover {
-      color: var(--text-main);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .hero-sublinks {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 10px 18px;
-      font-size: 13px;
-      color: var(--text-dim);
-    }
-    .hero-sublinks a {
-      color: var(--text-muted);
-      border-bottom: 1px dashed rgba(245, 201, 107, 0.35);
-      padding-bottom: 1px;
-    }
-    .hero-sublinks a:hover { color: var(--gold-bright); border-bottom-color: var(--gold-bright); }
-
-    .tool-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 22px;
-    }
-    .tool-chip {
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-family: var(--font-mono);
-      color: #d6e2f7;
-      background: rgba(18, 32, 59, 0.82);
-      border: 1px solid rgba(107, 199, 194, 0.24);
-    }
-
-    /* 通用分节 */
-    section.block {
-      padding: 56px 0;
-    }
-    .section-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 34px;
-    }
-    .section-kicker {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .section-head h2 {
-      margin: 0 0 10px;
-      font-size: clamp(24px, 3.2vw, 32px);
-      font-family: var(--font-serif);
-      letter-spacing: 0.03em;
-      line-height: 1.3;
-    }
-    .section-head p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    /* PV 视频区 */
-    .video-card {
-      max-width: 920px;
-      margin: 0 auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-card);
-    }
-    .video-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .video-caption {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-    .track-switch {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(6, 12, 24, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .track-btn {
-      border: 0;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.18s, color 0.18s;
-    }
-    .track-btn.active {
-      background: rgba(245, 201, 107, 0.2);
-      color: var(--gold-bright);
-    }
-    .video-player {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 13px;
-      background: #060b16;
-      outline: none;
-    }
-
-    /* 特性分栏卡片 */
-    .feature-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
-    }
-    .feature-row {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 28px;
-      align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-card);
-    }
-    .feature-row.reverse {
-      grid-template-columns: 1.15fr 1fr;
-    }
-    .feature-row.reverse .feature-media { order: -1; }
-    .feature-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--teal);
-      background: rgba(107, 199, 194, 0.12);
-      border: 1px solid rgba(107, 199, 194, 0.25);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .feature-tag.warm {
-      color: var(--gold-bright);
-      background: rgba(245, 201, 107, 0.12);
-      border-color: rgba(245, 201, 107, 0.28);
-    }
-    .feature-copy h3 {
-      margin: 0 0 12px;
-      font-size: 22px;
-      line-height: 1.35;
-      color: var(--text-main);
-    }
-    .feature-copy p {
-      margin: 0 0 12px;
-      font-size: 14.8px;
-      color: var(--text-muted);
-    }
-    .feature-list {
-      margin: 12px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 14px;
-      color: #d6e2f7;
-    }
-    .feature-list li {
-      position: relative;
-      padding-left: 18px;
-    }
-    .feature-list li::before {
-      content: "✦";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--gold);
-      font-size: 12px;
-    }
-    .privacy-note {
-      margin-top: 14px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      background: rgba(107, 199, 194, 0.08);
-      border: 1px solid rgba(107, 199, 194, 0.22);
-      font-size: 13px;
-      color: #cde8e6;
-    }
-    .feature-media img {
-      width: 100%;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
-      cursor: zoom-in;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .feature-media img:hover {
-      transform: scale(1.012);
-      border-color: var(--border-strong);
-    }
-    .media-pair {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 12px;
-      align-items: center;
-    }
-    .media-pair .gif-box {
-      background: #0b1426;
-      border-radius: 13px;
-      padding: 8px;
-      border: 1px solid rgba(246, 211, 134, 0.22);
-      text-align: center;
-    }
-    .media-pair .gif-box img {
-      border-radius: 8px;
-      border: none;
-      box-shadow: none;
-    }
-    .media-pair .gif-cap {
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--text-dim);
-    }
-
-    /* 实机画廊 */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 26px;
-    }
-    .gallery-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 10px;
-      transition: border-color 0.2s, transform 0.18s;
-    }
-    .gallery-item:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-    .gallery-item img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border-radius: 9px;
-      cursor: zoom-in;
-    }
-    .gallery-item figcaption {
-      margin-top: 9px;
-      font-size: 13px;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    .dl-count { color: var(--teal); font-size: 14px; font-variant-numeric: tabular-nums; margin: 0 0 8px; }
-    .count-note { color: var(--text-muted); font-size: 13px; line-height: 1.75; margin: 14px 0 0; text-align: center; }
-    /* 下载双卡片 */
-    .download-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-    .dl-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-card);
-    }
-    .dl-card.featured {
-      border-color: rgba(245, 201, 107, 0.42);
-      background: linear-gradient(180deg, rgba(28, 43, 74, 0.85) 0%, rgba(15, 26, 49, 0.88) 100%);
-    }
-    .dl-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .dl-head h3 { margin: 0; font-size: 20px; }
-    .size-badge {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--gold-bright);
-      background: rgba(245, 201, 107, 0.14);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .dl-desc {
-      margin: 0 0 16px;
-      font-size: 14.5px;
-      color: var(--text-muted);
-    }
-    .dl-points {
-      margin: 0 0 22px;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 14px;
-      color: #d8e3f8;
-      flex: 1;
-    }
-    .dl-points li { padding-left: 20px; position: relative; }
-    .dl-points li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--teal);
-      font-weight: 700;
-    }
-    .dl-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .dl-actions .btn { flex: 1; min-width: 170px; padding: 13px 18px; }
-    .dl-footnote {
-      margin-top: 13px;
-      font-size: 12.5px;
-      color: var(--text-dim);
-      line-height: 1.6;
-    }
-
-    /* FAQ */
-    .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    details.faq-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      transition: border-color 0.2s;
-    }
-    details.faq-item[open] {
-      border-color: var(--border-strong);
-    }
-    details.faq-item summary {
-      list-style: none;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 15.5px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after {
-      content: "+";
-      font-size: 20px;
-      color: var(--gold);
-      line-height: 1;
-      transition: transform 0.2s;
-    }
-    details.faq-item[open] summary::after {
-      transform: rotate(45deg);
-    }
-    details.faq-item .faq-body {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 14.3px;
-      color: var(--text-muted);
-    }
-
-    /* 页脚 */
-    footer {
-      position: relative;
-      z-index: 1;
-      margin-top: 32px;
-      padding: 34px 0 46px;
-      border-top: 1px solid rgba(246, 211, 134, 0.12);
-      text-align: center;
-      font-size: 13.5px;
-      color: var(--text-dim);
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 12px;
-      color: var(--text-muted);
-    }
-    .footer-links a:hover { color: var(--gold-bright); }
-
-    /* 灯箱 */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(4, 8, 18, 0.88);
-      backdrop-filter: blur(6px);
-      cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: min(1240px, 94vw);
-      max-height: 88vh;
-      border-radius: 12px;
-      border: 1px solid rgba(246, 211, 134, 0.35);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
-    }
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 22px;
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(16, 29, 56, 0.9);
-      color: #fff;
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-    /* 响应式 */
-    @media (max-width: 900px) {
-      .nav-links { display: none; }
-      .feature-row, .feature-row.reverse, .download-grid {
-        grid-template-columns: 1fr;
-      }
-      .feature-row.reverse .feature-media { order: 0; }
-      .gallery-grid { grid-template-columns: 1fr; }
-      .media-pair { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      .hero { padding: 24px 0 32px; }
-      .btn { width: 100%; }
-      .feature-row, .dl-card { padding: 20px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto !important; transition: none !important; }
-    }
   </style>
 </head>
 <body>
-  <!-- 顶部导航 -->
+  <a class="skip" href="#main" data-i18n="skip">跳到正文</a>
   <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#">
-        <img src="./favicon.ico" alt="候时小镇图标" />
-        <span>
-          <span data-i18n="brand_name">候时小镇</span>
-          <span class="brand-sub" data-i18n="brand_sub">· 街角留影</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
+    <div class="wrap bar">
+      <a class="brand" href="#main"><svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffdc91" d="M10 1h4v2h3v2h2v2H5V5h2V3h3z"/><path fill="#ffe9bd" d="M8 8h8v4H8zM8 13h8v3h1v3h1v3H6v-3h1v-3h1z"/><path fill="#f67858" d="M7 15h10v3H7z"/><path fill="#ffc34f" d="M10 8h4v3h-4z"/><path fill="#66cfcc" d="M4 11h16v2H4zM2 21h20v2H2zM0 7h5v1H0zM19 7h5v1h-5z"/></svg> <span data-i18n="brand_name">候时小镇</span></a>
+      <nav id="links" aria-label="主导航">
+        <a href="#demo" data-i18n="nav_demo">联动演示</a>
+        <a href="#features" data-i18n="nav_features">岛上生活</a>
         <a href="#trailer" data-i18n="nav_trailer">实机宣传片</a>
-        <a href="#features" data-i18n="nav_features">游戏特色</a>
         <a href="#download" data-i18n="nav_download">下载与试玩</a>
         <a href="#faq" data-i18n="nav_faq">常见问题</a>
       </nav>
       <div class="nav-actions">
-        <a class="pill-btn" href="https://github.com/LunarXuan/harbor-light-town" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <button id="langToggle" class="pill-btn" type="button" aria-label="Switch Language">EN</button>
+        <a class="github" href="https://github.com/LunarXuan/harbor-light-town" target="_blank" rel="noopener" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+        <button id="langToggle" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg><span>EN</span></button>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="links"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </div>
   </header>
-
-  <main>
-    <!-- 首屏 Hero -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          <span data-i18n="hero_badge">v3.1.2 街角留影 · 免费开源 · 可离线游玩</span>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <picture>
+        <source media="(max-width: 820px)" srcset="./media/dusk-tall.webp">
+        <img class="panorama" fetchpriority="high" alt="" width="1672" height="941" src="./media/dusk.webp">
+      </picture>
+      <div class="starlight" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-body">
+        <div class="edition"><i></i><span data-i18n="edition">街角留影</span><i></i></div>
+        <h1 id="title" data-i18n="brand_name">候时小镇</h1>
+        <p class="tagline" data-i18n="tagline">把等 AI 干活的几分钟，交给一座小岛</p>
+        <p class="intro" data-i18n-html="intro">钓一尾鱼，点一盏灯，慢慢建起自己的海岛。<br>Windows 版联动 AI 助手，任务完成时自动暂停。</p>
+        <div class="hero-buttons">
+          <a class="btn gold" href="./play.html" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17L20 12Z" fill="currentColor"/></svg><span data-i18n="cta_play">在线试玩</span></a>
+          <a class="btn secondary" href="./downloads/harbor-light-town-v3.1.2-preview-Windows-x64.zip" data-package="windows" download="harbor-light-town-v3.1.2-preview-Windows-x64.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-i18n="cta_win">下载 Windows 版</span></a>
         </div>
-
-        <div class="hero-poster-wrap">
-          <img class="hero-poster zoomable" src="./media/banner.jpg" alt="候时小镇 · 街角留影主视觉：把等 AI 干活的几分钟，交给一座小岛" />
-        </div>
-
-        <p class="hero-lead" data-i18n-html="hero_lead">
-          把任务交给 AI 编程助手后，总有那么一两分钟无处安放。<br />
-          来<strong>《候时小镇》</strong>钓一尾鱼、点一盏灯、养一座海岛——<strong>联动本机 AI 助手后，任务一完成，游戏自动暂停并收起</strong>，让你放心切回工作窗口。
-        </p>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="./play.html" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5L4 2.5Z"/></svg>
-            <span data-i18n="cta_play">立即在线试玩（免下载）</span>
-          </a>
-          <a class="btn btn-secondary" href="./downloads/harbor-light-town-v3.1.2-preview-Windows-x64.zip" data-package="windows" download="harbor-light-town-v3.1.2-preview-Windows-x64.zip">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.75 1.5a.75.75 0 0 0-1.5 0v7.69L4.78 6.72a.75.75 0 1 0-1.06 1.06l3.75 3.75a.75.75 0 0 0 1.06 0l3.75-3.75a.75.75 0 1 0-1.06-1.06L8.75 9.19V1.5ZM2.75 13a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z"/></svg>
-            <span data-i18n="cta_win">下载 Windows 悬浮窗版（890 KB）</span>
-          </a>
-        </div>
-
-        <div class="hero-sublinks">
-          <a href="./downloads/harbor-light-town-v3.1.2-preview.html" data-package="html" download="harbor-light-town-v3.1.2-preview.html" data-i18n="sub_html">下载单文件离线版（691 KB · 跨平台）</a>
-          <span>·</span>
-          <a href="#trailer" data-i18n="sub_pv">看 78 秒实机宣传片</a>
-          <span>·</span>
-          <a href="https://github.com/LunarXuan/harbor-light-town" target="_blank" rel="noopener" data-i18n="sub_src">查看开源代码</a>
-        </div>
-
-        <div class="tool-strip" aria-label="Supported AI Coding Tools">
-          <span class="tool-chip">OpenAI Codex</span>
-          <span class="tool-chip">Claude Code</span>
-          <span class="tool-chip">Google Antigravity</span>
-          <span class="tool-chip">DeepSeek Harness</span>
+        <div class="hero-notes">
+          <a href="#trailer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.8-3.5Z" fill="currentColor" stroke="none"/></svg><span data-i18n="sub_pv">看实机宣传片  ·  1:18</span></a><i></i>
+          <span data-i18n="hero_meta">免费开源  ·  可离线</span>
         </div>
       </div>
+      <button id="beacon" type="button"><span></span></button>
+      <a href="#demo" class="down"><span data-i18n="jump">试试自动暂停</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     </section>
 
-    <!-- 78 秒实机宣传片 -->
-    <section id="trailer" class="block">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker" data-i18n="pv_kicker">78-SECOND TRAILER</span>
-          <h2 data-i18n="pv_title">78 秒看懂《候时小镇》</h2>
-          <p data-i18n="pv_desc">两版实机演示都保留了配乐和游戏音效，可以随时切换普通话旁白。</p>
+    <section id="demo" class="block">
+      <div class="wrap try">
+        <div class="try-info">
+          <span class="kicker"><svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f8a446" d="M8 2h8v2h3v3h2v6h-2v3h-3v3H8v-3H5v-3H3V7h2V4h3z"/><path fill="#ffe197" d="M8 3h8v2h2v3h1v4h-2v2h-2v3H9v-3H6v-2H5V7h2V5h1z"/><path fill="#fff9d2" d="M8 6h3v2H9v3H7V8h1z"/><path fill="#81b8bf" d="M8 18h8v3h-2v2h-4v-2H8z"/><path fill="#e59246" d="M11 12h2v6h-2zM9 11h2v2H9zM13 11h2v2h-2z"/></svg><span data-i18n="try_tag">Windows 悬浮窗 · 互动演示</span></span>
+          <h2 data-i18n="try_title">灯点到一半，AI 忙完了</h2>
+          <p data-i18n="try_intro">点一下竖着的电线，给港边的小屋送电。接到一半时，试试让 AI 提前完成任务。</p>
         </div>
-
-        <div class="video-card">
-          <div class="video-bar">
-            <span class="video-caption" data-i18n="pv_tip">点击播放后加载视频</span>
-            <div class="track-switch" role="tablist" aria-label="Video Audio Track">
-              <button class="track-btn active" type="button" data-track="zh" data-i18n="track_zh">普通话旁白版</button>
-              <button class="track-btn" type="button" data-track="silent" data-i18n="track_silent">无旁白版</button>
+        <div class="widget" id="widget">
+          <div class="widget-title"><svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffdc91" d="M10 1h4v2h3v2h2v2H5V5h2V3h3z"/><path fill="#ffe9bd" d="M8 8h8v4H8zM8 13h8v3h1v3h1v3H6v-3h1v-3h1z"/><path fill="#f67858" d="M7 15h10v3H7z"/><path fill="#ffc34f" d="M10 8h4v3h-4z"/><path fill="#66cfcc" d="M4 11h16v2H4zM2 21h20v2H2zM0 7h5v1H0zM19 7h5v1h-5z"/></svg> <span data-i18n="board_title">暮港点灯</span>
+            <output id="score" aria-live="polite"></output>
+            <button type="button" id="reset"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 1.8 7"/></svg><span data-i18n="reset">重来</span></button>
+          </div>
+          <div class="board-area">
+            <img id="shore" width="235" height="59" alt="" src="./media/pier-1.png" loading="lazy">
+            <div id="circuit" role="group"></div>
+            <div id="pause" hidden>
+              <svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffdc91" d="M10 1h4v2h3v2h2v2H5V5h2V3h3z"/><path fill="#ffe9bd" d="M8 8h8v4H8zM8 13h8v3h1v3h1v3H6v-3h1v-3h1z"/><path fill="#f67858" d="M7 15h10v3H7z"/><path fill="#ffc34f" d="M10 8h4v3h-4z"/><path fill="#66cfcc" d="M4 11h16v2H4zM2 21h20v2H2zM0 7h5v1H0zM19 7h5v1h-5z"/></svg>
+              <strong data-i18n="pause_title">任务已完成，游戏已暂停</strong>
+              <span id="saved"></span>
+              <button id="resume" type="button" class="btn gold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17L20 12Z" fill="currentColor"/></svg><span data-i18n="resume">继续点灯</span></button>
             </div>
           </div>
-          <video id="pvVideo" class="video-player" controls playsinline preload="none" poster="./media/banner.jpg">
-            <source id="pvSource" src="./media/pv-zh-3.1.1.mp4" type="video/mp4" />
-          </video>
+          <div class="status" role="status"><i></i><span id="activity"></span></div>
+        </div>
+        <div class="try-actions">
+          <div class="sim-buttons">
+            <button type="button" class="btn gold" id="finish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span data-i18n="finish">模拟任务完成</span></button>
+            <button type="button" class="btn secondary" id="request" data-i18n="request">模拟权限请求</button>
+          </div>
+          <p id="effect" role="status"></p>
+          <div class="small-note" data-i18n="try_note">这里模拟的是 Windows 版的默认提醒，不会连接你的 AI 或改动存档。</div>
         </div>
       </div>
     </section>
-
-    <!-- 核心特色 -->
     <section id="features" class="block">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker" data-i18n="feat_kicker">WHY HARBOR LIGHT TOWN</span>
-          <h2 data-i18n="feat_title">为「随时可以切回工作」而生的海岛小世界</h2>
-          <p data-i18n="feat_desc">不催促、不惩罚、不绑架进度，只把等待 AI 的碎片时间安放得更舒服一点。</p>
+      <div class="wrap">
+        <div class="heading">
+          <span class="kicker"><svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#bc6f4e" d="M3 3h17v19H3z"/><path fill="#fbe9c3" d="M3 17h17v3H3z"/><path fill="#e99757" d="M3 2h16v14H3z"/><path fill="#fdd593" d="M6 2h2v14H6zM11 6h6v2h-6zM11 9h4v1h-4z"/><path fill="#68aeab" d="M14 15h3v8h-1v-1h-1v1h-1z"/></svg><span data-i18n="feat_kicker">街角留影</span></span>
+          <h2 data-i18n="feat_title">每次回来，岛上都多一点变化</h2>
         </div>
+        <div class="tabs" role="group">
+          <button type="button" data-panel="0" aria-pressed="true" aria-controls="story-0"><svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#397399" d="M1 7h3v2h3V7h4V5h6v2h4v3h2v6h-4v2H9v-2H6v-1H4v3H1z"/><path fill="#95e4e0" d="M7 9h3V7h8v2h3v3h2v2h-3v2H9v-2H6v-2H4v3H1V8h3v2h3z"/><path fill="#55aecc" d="M10 5h7v3h-4v2H8v2H6v-2h2V8h2zM10 12h4v2h-4z"/><path fill="#fff2d2" d="M13 14h8v2h-8z"/><path fill="#223953" d="M17 9h2v2h-2z"/></svg><span data-i18n="f1_tag">六种玩法</span></button>
+          <button type="button" data-panel="1" aria-pressed="false" aria-controls="story-1"><svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffdc91" d="M10 1h4v2h3v2h2v2H5V5h2V3h3z"/><path fill="#ffe9bd" d="M8 8h8v4H8zM8 13h8v3h1v3h1v3H6v-3h1v-3h1z"/><path fill="#f67858" d="M7 15h10v3H7z"/><path fill="#ffc34f" d="M10 8h4v3h-4z"/><path fill="#66cfcc" d="M4 11h16v2H4zM2 21h20v2H2zM0 7h5v1H0zM19 7h5v1h-5z"/></svg><span data-i18n="f2_tag">桌面联动</span></button>
+          <button type="button" data-panel="2" aria-pressed="false" aria-controls="story-2"><svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e5955b" d="M4 9h16v13H4z"/><path fill="#ffdfac" d="M5 12h14v8H5z"/><path fill="#b84f47" d="M1 10h3V8h3V6h3V4h4v2h4V3h2v7h3v3H1z"/><path fill="#fa8560" d="M2 9h3V7h3V5h2V3h4v2h2v2h2v2h3v2H2z"/><path fill="#744b47" d="M7 15h4v6H7zM14 15h3v3h-3z"/><path fill="#ffdb66" d="M14 15h2v2h-2z"/></svg><span data-i18n="f3_tag">海岛日记</span></button>
+        </div>
+        <div class="stories">
+          <div class="feature-stack">
 
-        <div class="feature-stack">
-          <!-- 特色 1：桌面分屏 -->
-          <article class="feature-row">
+          <article class="feature-row" id="story-0">
             <div class="feature-copy">
-              <span class="feature-tag warm" data-i18n="f1_tag">零惩罚随时打断</span>
-              <h3 data-i18n="f1_title">等 AI 跑代码的那几分钟，在桌面角落钓会儿鱼</h3>
-              <p data-i18n="f1_p1">干盯着终端容易浮躁，掏出手机一刷又容易忘了时间，而普通游戏在 AI 回复时根本停不下来。</p>
+
+              <h3 data-i18n="f1_title">短短几分钟，也能钓上一尾鱼</h3>
+              <p data-i18n="f1_p1">在桌面角落抛竿，等浮漂沉下去再提竿。鱼在挣扎时松一点线，别让线绷得太紧。</p>
               <ul class="feature-list">
-                <li data-i18n="f1_li1">6 种天然适配随时暂停的小玩法：种植、点灯、配送、钓鱼、明信片拼图、码头理货</li>
-                <li data-i18n="f1_li2">切回工作窗口时鱼不会脱钩，拼图保留选中的那块，配送不限时，麦子切走也照样成熟</li>
-                <li data-i18n="f1_li3">支持置顶悬浮与一键收起为状态条，几乎不占屏幕空间</li>
+                <li data-i18n="f1_li1">种植、点灯、配送、钓鱼、明信片拼图和码头理货，想换就换。</li>
+                <li data-i18n="f1_li2">暂停时鱼不会跑，选中的拼图还在，麦子也会继续长。</li>
+                <li data-i18n="f1_li3">Windows 悬浮窗可以置顶，需要更多空间时就收成一条状态栏。</li>
               </ul>
             </div>
             <div class="feature-media">
-              <img class="zoomable" src="./media/01-desktop-split.png" alt="代码编辑器旁挂着候时小镇悬浮窗钓鱼" loading="lazy" />
+              <button type="button" class="zoomable" data-photo="alt0"><img src="./media/01-desktop-split.png" alt="代码编辑器旁挂着候时小镇悬浮窗钓鱼" loading="lazy" /><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
             </div>
           </article>
 
-          <!-- 特色 2：自动暂停与本地隐私 -->
-          <article class="feature-row reverse">
+          <article class="feature-row" id="story-1" hidden>
             <div class="feature-copy">
-              <span class="feature-tag" data-i18n="f2_tag">本机 Hooks 原生联动</span>
-              <h3 data-i18n="f2_title">联动你的 AI 助手，任务一完成自动暂停</h3>
-              <p data-i18n="f2_p1">在 Windows 悬浮窗版点顶栏「关联 AI」，即可基于官方本机钩子（Hooks / 插件）接入 Codex、Claude Code、Google Antigravity 与 DeepSeek Harness（dsh web）。</p>
+
+              <h3 data-i18n="f2_title">让小镇替你留意任务进度</h3>
+              <p data-i18n="f2_p1">在 Windows 版点「关联 AI」，选择 Codex、Claude Code、Antigravity 或 DeepSeek Harness（dsh web），确认后即可接收本机提醒。</p>
               <ul class="feature-list">
-                <li data-i18n="f2_li1">任务结束或出错时自动暂停，窗口默认收起为状态条，不抢焦点</li>
-                <li data-i18n="f2_li2">Codex 每轮首次请求权限时，默认只在底栏无声提示 6 秒。可改为暂停，小镇不会替你审批</li>
-                <li data-i18n="f2_li3">没有用这些工具也能完整游玩，内置 3/5 分钟倒计时和 10 秒「试提醒」模拟</li>
+                <li data-i18n="f2_li1">任务结束或出错时自动暂停，窗口默认收起，不抢焦点。</li>
+                <li data-i18n="f2_li2">想在每次请求时暂停，可在「AI 设置」中打开「Codex 请求权限时暂停」。小镇不会替你审批。</li>
+                <li data-i18n="f2_li3">不用 AI 也能设置 3 分钟或 5 分钟计时，或点「试提醒」模拟 10 秒任务。</li>
               </ul>
-              <div class="privacy-note" data-i18n="f2_privacy">
-                AI 提醒在本机处理，无需 API Key，不保存提示词或回复正文。Windows 版可向 GitHub 检查更新，存档和对话都留在本机。
-              </div>
+              <div class="privacy-note" data-i18n="f2_privacy">AI 提醒在本机处理，无需 API Key，不保存提示词或回复正文。Windows 版可向 GitHub 检查更新，存档和对话都留在本机。</div>
             </div>
             <div class="feature-media">
-              <img class="zoomable" src="./media/02-auto-pause.png" alt="Codex 任务结束后候时小镇自动暂停提示画面" loading="lazy" />
+              <button type="button" class="zoomable" data-photo="alt1"><img src="./media/02-auto-pause.png" alt="Codex 任务结束后候时小镇自动暂停提示画面" loading="lazy" /><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
             </div>
           </article>
 
-          <!-- 特色 3：用心看有回响，随手玩也自在 -->
-          <article class="feature-row">
+          <article class="feature-row" id="story-2" hidden>
             <div class="feature-copy">
-              <span class="feature-tag warm" data-i18n="f3_tag">会回应你的小岛</span>
-              <h3 data-i18n="f3_title">用心看处处有回响，随手玩也毫无负担</h3>
-              <p data-i18n="f3_p1">如果你愿意慢下来细看，会发现自己在岛上做过的每件事都留下了有逻辑的前后变化——帮街坊修好的舷梯、寄回旧岛的极光照片、升过级的屋檐与点亮的街灯，都会真切改变这座小岛的模样。</p>
-              <p data-i18n="f3_p2">海面、灯塔、门窗、9 位出门散步的街坊和 27 封带插画的故事回信里，还藏着许多可点击的彩蛋、互动与随时间悄悄流转的变化；但这些设计绝不绑架数值或进度——如果不那么关注，只是等 AI 时随手玩玩、推推剧情，也完全无所谓，一样能享受完整乐趣。</p>
+
+              <h3 data-i18n="f3_title">街坊的故事，写在街道上</h3>
+              <p data-i18n="f3_p1">修好的舷梯、寄回来的极光照片、亮起来的街灯，都留在你的小岛上。沿街走走，还能碰见出来散步的老朋友。</p>
+              <p data-i18n="f3_p2">9 位街坊和 27 封插画回信里藏着彩蛋。错过也不影响进度。</p>
               <ul class="feature-list">
-                <li data-i18n="f3_li1">4 片海域、12 座以上可探索岛屿，跨岛特产航运、三级外观改造与街道装饰</li>
-                <li data-i18n="f3_li2">「候时日记」自动记录回信街景，支持手动拍照留影与「今昔对照」滑杆</li>
-                <li data-i18n="f3_li3">「赏景模式」支持放大到 300% 细看夜景与街坊动静，赏景时照常接收 AI 提醒</li>
+                <li data-i18n="f3_li1">探索 4 片海域、12 座以上岛屿，运送特产，改造三级建筑，布置街道。</li>
+                <li data-i18n="f3_li2">候时日记自动记录回信街景，也可以手动留影，拖动滑杆对照今昔。</li>
+                <li data-i18n="f3_li3">赏景模式可放大至 300%，桌面版赏景时照常接收提醒。</li>
               </ul>
             </div>
             <div class="feature-media">
               <div class="media-pair">
-                <img class="zoomable" src="./media/05-diary-letter.png" alt="谷婆婆回信与候时日记实机画面" loading="lazy" />
+                <button type="button" class="zoomable" data-photo="alt2"><img src="./media/05-diary-letter.png" alt="谷婆婆回信与候时日记实机画面" loading="lazy" /><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
                 <div class="gif-box">
-                  <img class="zoomable" src="./media/08-villager-walk.gif" alt="街坊沿着小镇道路出门散步像素动画" loading="lazy" />
+                  <button type="button" class="zoomable" data-photo="alt3"><img src="./media/08-villager-walk.gif" alt="街坊沿着小镇道路出门散步像素动画" loading="lazy" /><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
                   <div class="gif-cap" data-i18n="gif_cap">街坊会沿街出门散步</div>
                 </div>
               </div>
             </div>
           </article>
         </div>
-
-        <!-- 更多实机截图画廊 -->
+        </div>
         <div class="gallery-grid">
           <figure class="gallery-item">
-            <img class="zoomable" src="./media/03-street-lamps.png" alt="点亮一条街电路小游戏实机画面" loading="lazy" />
-            <figcaption data-i18n="gal_1">点亮一条街：旋转电路给小屋通电</figcaption>
+            <button type="button" class="zoomable" data-photo="gal_1"><img src="./media/03-street-lamps.png" alt="点亮一条街电路小游戏实机画面" loading="lazy" /><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+            <figcaption data-i18n="gal_1">灯亮了，一条街都醒了</figcaption>
           </figure>
           <figure class="gallery-item">
-            <img class="zoomable" src="./media/06-scenic-sunset.png" alt="赏景模式 12 块地晚霞海岛全景实机截图" loading="lazy" />
-            <figcaption data-i18n="gal_2">赏景模式：12 块地晚霞全景细节</figcaption>
+            <button type="button" class="zoomable" data-photo="gal_2"><img src="./media/06-scenic-sunset.png" alt="赏景模式 12 块地晚霞海岛全景实机截图" loading="lazy" /><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+            <figcaption data-i18n="gal_2">暮灯岛的晚霞</figcaption>
           </figure>
           <figure class="gallery-item">
-            <img class="zoomable" src="./media/07-building-variants.png" alt="三级建筑多种外观分支改造一览" loading="lazy" />
-            <figcaption data-i18n="gal_3">三级住宅外观改造：随心切换街区风格</figcaption>
+            <button type="button" class="zoomable" data-photo="gal_3"><img src="./media/07-building-variants.png" alt="三级建筑多种外观分支改造一览" loading="lazy" /><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button>
+            <figcaption data-i18n="gal_3">同一栋住宅的不同模样</figcaption>
           </figure>
         </div>
       </div>
     </section>
-
-    <!-- 下载与试玩 -->
+    <section id="trailer" class="block">
+      <div class="wrap film">
+        <div class="heading">
+          <span class="kicker"><svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#c37551" d="M1 15h22v2h-2v3h-3v1H6v-2H3v-2H1zM11 1h2v15h-2z"/><path fill="#fff1ca" d="M9 4h2v10H2v-2h2v-2h2V8h2V6h1zM14 6h2v2h2v3h2v3h-6z"/><path fill="#f97c64" d="M12 2h6v3h-6zM5 17h15v2H5z"/><path fill="#7ad9dc" d="M1 21h5v1h7v-1h5v1h5v1H1z"/></svg><span data-i18n="pv_kicker">实机宣传片</span></span>
+          <h2 data-i18n="pv_title">用 78 秒，逛一圈候时小镇</h2>
+        </div>
+        <div class="video-card">
+          <video id="pvVideo" class="video-player" controls playsinline preload="none" poster="./media/banner.jpg">
+            <source id="pvSource" src="./media/pv-zh-3.1.1.mp4" type="video/mp4">
+          </video>
+          <div class="video-bar">
+            <button id="poster" class="text-btn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span data-i18n="poster">查看海报</span></button>
+            <div class="track-switch" role="group">
+              <button type="button" data-track="zh" aria-pressed="true" data-i18n="track_zh">普通话旁白</button>
+              <button type="button" data-track="silent" aria-pressed="false" data-i18n="track_silent">仅配乐和音效</button>
+            </div>
+          </div>
+        </div>
+        <p class="small-note" data-i18n="pv_desc">点击播放后加载视频。切换旁白时会保留播放进度。</p>
+      </div>
+    </section>
     <section id="download" class="block">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker" data-i18n="dl_kicker">PLAY OR DOWNLOAD</span>
-          <h2 data-i18n="dl_title">选择你的登岛方式</h2>
-          <p data-i18n="dl_desc">本站直连高速下载，中国大陆无需 VPN；所有代码随包公开，永久免费。</p>
+      <div class="wrap">
+        <div class="heading">
+          <span class="kicker"><svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#78b2d8" d="M1 5h6V2h4v3h3v7h-4v-2H7v3H1zM13 13h5v-3h4v12H12v-4h2v-3h-1z"/><path fill="#ffcf75" d="M15 3h7v5h-4v3h-3zM2 14h5v-2h3v2h2v3H9v5H2z"/><path fill="#fbefd0" d="M3 6h4v2H3zM16 15h4v2h-4z"/></svg><span data-i18n="dl_kicker">免费开源 · v3.1.2</span></span>
+          <h2 data-i18n="dl_title">选一种方式登岛</h2>
+          <p data-i18n="dl_desc">想边等 AI 边玩，选 Windows 版。想先逛一逛，打开浏览器就能玩。</p>
         </div>
 
         <div class="download-grid">
@@ -927,20 +585,18 @@
               <span class="size-badge">ZIP · 890 KB</span>
             </div>
             <div class="dl-count" data-count="windows" hidden></div>
-            <p class="dl-desc" data-i18n="dl_win_desc">最完整的「边等 AI 边玩」体验，适合日常在 Windows 上使用 AI 编程工具的开发者。</p>
+            <p class="dl-desc" data-i18n="dl_win_desc">把小镇放在桌面一角，让它替你留意 AI 任务。</p>
             <ul class="dl-points">
-              <li data-i18n="dl_win_p1">一键关联 Codex / Claude Code / Antigravity / DeepSeek Harness</li>
-              <li data-i18n="dl_win_p2">AI 回复自动暂停、收起状态栏，赏景模式自动放大窗口</li>
+              <li data-i18n="dl_win_p1">支持 Codex、Claude Code、Antigravity 和 DeepSeek Harness</li>
+              <li data-i18n="dl_win_p2">任务完成时暂停并收起，支持手动计时和试提醒</li>
               <li data-i18n="dl_win_p3">随包附带全部 C# / HTML 源码与本机重新编译脚本</li>
             </ul>
             <div class="dl-actions">
-              <a class="btn btn-primary" href="./downloads/harbor-light-town-v3.1.2-preview-Windows-x64.zip" data-package="windows" download="harbor-light-town-v3.1.2-preview-Windows-x64.zip">
-                <span data-i18n="dl_win_btn">直接下载 Windows 版</span>
+              <a class="btn gold" href="./downloads/harbor-light-town-v3.1.2-preview-Windows-x64.zip" data-package="windows" download="harbor-light-town-v3.1.2-preview-Windows-x64.zip">
+                <span data-i18n="dl_win_btn">下载 Windows 版</span>
               </a>
             </div>
-            <div class="dl-footnote" data-i18n="dl_win_note">
-              需要 Windows x64、.NET Framework 4.8 和 Edge WebView2。解压后运行 Harbor.exe，程序尚未签名。3.1.1 起默认每天检查更新，点「下载并安装」才会升级。3.1.0 用户请先导出存档，退出后将新版解压到原位置。
-            </div>
+            <div class="dl-footnote" data-i18n="dl_win_note">需要 Windows x64、.NET Framework 4.8 和 Edge WebView2。解压后运行 Harbor.exe，程序尚未签名。3.1.1 起默认每天检查更新，点「下载并安装」才会升级。3.1.0 用户请先导出存档，退出后将新版解压到原位置。</div>
           </div>
 
           <!-- 跨平台网页版 / 单文件离线版 -->
@@ -950,23 +606,21 @@
               <span class="size-badge">HTML · 691 KB</span>
             </div>
             <div class="dl-count" data-count="html" hidden></div>
-            <p class="dl-desc" data-i18n="dl_web_desc">Windows、macOS、Linux 与手机浏览器通用，零安装、零后端，打开就能先逛一圈海岛。</p>
+            <p class="dl-desc" data-i18n="dl_web_desc">电脑和手机都能玩，不用注册。网页版不连接 AI 助手。</p>
             <ul class="dl-points">
               <li data-i18n="dl_web_p1">完整包含 3.1「街角留影」全部海域、小玩法、日记与剧情</li>
-              <li data-i18n="dl_web_p2">不连 AI 时内置 3/5 分钟倒计时和 10 秒「试提醒」模拟</li>
-              <li data-i18n="dl_web_p3">单文件 HTML 离线保存本地，进度可随时导出迁移到桌面版</li>
+              <li data-i18n="dl_web_p2">切走或按 Esc 暂停，不接收桌面任务提醒</li>
+              <li data-i18n="dl_web_p3">同一浏览器本地保存，进度可以导出到 Windows 版</li>
             </ul>
             <div class="dl-actions">
-              <a class="btn btn-primary" href="./play.html" target="_blank" rel="noopener">
+              <a class="btn gold" href="./play.html" target="_blank" rel="noopener">
                 <span data-i18n="dl_web_play">立即在线试玩</span>
               </a>
-              <a class="btn btn-secondary" href="./downloads/harbor-light-town-v3.1.2-preview.html" data-package="html" download="harbor-light-town-v3.1.2-preview.html">
-                <span data-i18n="dl_web_down">下载离线单文件</span>
+              <a class="btn secondary" href="./downloads/harbor-light-town-v3.1.2-preview.html" data-package="html" download="harbor-light-town-v3.1.2-preview.html">
+                <span data-i18n="dl_web_down">下载离线 HTML</span>
               </a>
             </div>
-            <div class="dl-footnote" data-i18n="dl_web_note">
-              存档保存在当前浏览器。切换域名、网址协议、离线文件或设备前，请在「图鉴 → 迁移存档」导出备份，再到新位置导入。
-            </div>
+            <div class="dl-footnote" data-i18n="dl_web_note">存档保存在当前浏览器。切换域名、网址协议、离线文件或设备前，请在「图鉴 → 迁移存档」导出备份，再到新位置导入。</div>
           </div>
         </div>
         <p class="count-note" id="countNote" hidden data-i18n="count_note">按下载请求计次，含重复下载和测试。官网自 3.1.1 起统计，GitHub 含历史版本。数据会稍有延迟。</p>
@@ -975,257 +629,308 @@
 
     <!-- FAQ -->
     <section id="faq" class="block">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">FAQ</span>
+      <div class="wrap">
+        <div class="heading">
+          <span class="kicker">FAQ</span>
           <h2 data-i18n="faq_title">常见问题</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary data-i18n="q1">平时不用 AI 编程工具，也能完整玩这个游戏吗？</summary>
-            <div class="faq-body" data-i18n="a1">完全可以！所有 4 片海域、12 座以上岛屿、6 种小玩法、街坊故事回信与候时日记都不依赖 AI 工具。游戏底部也自带 3 分钟 / 5 分钟手动番茄钟倒计时，以及 10 秒「试提醒」按钮，当作轻松的桌面摸鱼或休息计时小游戏来玩一样合适。</div>
+            <summary data-i18n="q1">不用 AI，也能玩完整的游戏吗？</summary>
+            <div class="faq-body" data-i18n="a1">可以。四片海域、六种玩法、街坊故事和候时日记都能独立游玩。需要计时的话，Windows 版还提供 3 分钟和 5 分钟倒计时。</div>
           </details>
           <details class="faq-item">
             <summary data-i18n="q2">关联 AI 工具会读取、保存或上传我的代码和聊天记录吗？</summary>
             <div class="faq-body" data-i18n="a2">小镇只在本机识别工具、会话和任务状态，不保存或上传代码和对话。修改已有配置前，会在原目录留下 .HarborLight-时间戳.bak 备份，里面可能有密钥。请勿分享。确认工具工作正常后，可手动删除不再需要的备份，解除关联时会保留这些文件。Windows 版每天最多自动向 GitHub 检查一次更新，可在「关联 AI」或「AI 设置」里的「检查更新」中关闭。</div>
           </details>
           <details class="faq-item">
-            <summary data-i18n="q3">为什么 Windows 首次打开 Harbor.exe 会弹出 SmartScreen 安全提示？</summary>
-            <div class="faq-body" data-i18n="a3">因为这是个人免费开源项目，暂未购买价格较高的商业代码签名证书，Windows 对无签名的新程序都会默认弹出提示。为了让你完全放心，我们把全部 C# 宿主代码、单文件网页代码和一键重编脚本（source/重新编译.ps1）都直接放在压缩包和 GitHub 仓库里，欢迎随时查看源码或自己在本地编译运行。</div>
+            <summary data-i18n="q3">为什么首次打开 Harbor.exe 可能看到 Windows 安全提示？</summary>
+            <div class="faq-body" data-i18n="a3">目前的 Windows 程序尚未签名，因此 SmartScreen 可能显示提示。安装包和 GitHub 仓库都提供了 C# 宿主、网页源码和重新编译脚本，方便你检查或自行编译。</div>
           </details>
           <details class="faq-item">
-            <summary data-i18n="q4">先在网页在线试玩了一会儿，后面想换 Windows 悬浮窗版，存档会丢吗？</summary>
-            <div class="faq-body" data-i18n="a4">不会丢。在线网页版和 Windows 悬浮窗版各自独立保存进度，只需要在网页版里打开「图鉴 → 迁移存档」导出存档，再到 Windows 悬浮窗版导入即可无缝继续建设你的海岛。</div>
+            <summary data-i18n="q4">从网页版换到 Windows 版，怎么接着玩？</summary>
+            <div class="faq-body" data-i18n="a4">两边独立保存。先在网页的「图鉴 → 迁移存档」导出进度，再到 Windows 版的同一位置导入。</div>
           </details>
           <details class="faq-item">
-            <summary data-i18n="q5">支持 macOS / Linux，或者想适配其他 AI 工具怎么办？</summary>
-            <div class="faq-body" data-i18n="a5">macOS 和 Linux 目前可以直接通过本页「立即在线试玩」或下载 691 KB 单文件离线版游玩全部游戏内容。如果你希望支持 macOS 原生菜单栏悬浮窗，或适配 Cursor、OpenCode、Gemini CLI 等工具，欢迎去 GitHub Issues 留言告诉我们！</div>
+            <summary data-i18n="q5">用 Mac、Linux 或其他 AI 工具怎么办？</summary>
+            <div class="faq-body" data-i18n="a5">macOS 和 Linux 可以在线试玩，也可以下载单文件离线版。希望增加桌面平台或联动其他工具，欢迎通过页面底部的「反馈与建议」告诉我们。</div>
           </details>
         </div>
       </div>
     </section>
+
   </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="./play.html" target="_blank" rel="noopener" data-i18n="ft_play">在线试玩</a>
-        <a href="#download" data-i18n="ft_dl">下载安装包</a>
-        <a href="https://github.com/LunarXuan/harbor-light-town" target="_blank" rel="noopener" data-i18n="ft_gh">GitHub 开源仓库</a>
-        <a href="https://github.com/LunarXuan/harbor-light-town/issues" target="_blank" rel="noopener" data-i18n="ft_issue">反馈与建议</a>
-      </div>
-      <div data-i18n="ft_copy">候时小镇 · 街角留影（Harbor Light Town） · 免费开源像素风海岛小游戏 · houshitown.com</div>
+  <footer><div class="wrap">
+    <a class="brand" href="#main"><svg class="sprite" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffdc91" d="M10 1h4v2h3v2h2v2H5V5h2V3h3z"/><path fill="#ffe9bd" d="M8 8h8v4H8zM8 13h8v3h1v3h1v3H6v-3h1v-3h1z"/><path fill="#f67858" d="M7 15h10v3H7z"/><path fill="#ffc34f" d="M10 8h4v3h-4z"/><path fill="#66cfcc" d="M4 11h16v2H4zM2 21h20v2H2zM0 7h5v1H0zM19 7h5v1h-5z"/></svg> <span data-i18n="brand_name">候时小镇</span></a>
+    <div class="footer-links">
+      <a href="./play.html" target="_blank" rel="noopener" data-i18n="ft_play">在线试玩</a>
+      <a href="#download" data-i18n="ft_dl">下载安装包</a>
+      <a href="https://github.com/LunarXuan/harbor-light-town" target="_blank" rel="noopener" data-i18n="ft_gh">GitHub 开源仓库</a>
+      <a href="https://github.com/LunarXuan/harbor-light-town/issues" target="_blank" rel="noopener" data-i18n="ft_issue">反馈与建议</a>
     </div>
-  </footer>
-
-  <!-- 高清灯箱 -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
-    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close">×</button>
-    <img id="lightboxImg" src="" alt="" />
-  </div>
+    <span class="small-note">v3.1.2-preview · MIT</span>
+  </div></footer>
+  <dialog id="lightbox" aria-labelledby="photoTitle">
+    <form method="dialog"><button type="submit" id="lightboxClose" autofocus>×</button></form>
+    <img id="lightboxImg" alt=""><p id="photoTitle"></p>
+  </dialog>
 
   <script>
-    (function () {
-      const i18n = {
-        zh: {
-          title: "候时小镇 · 街角留影 — 把等 AI 干活的几分钟，交给一座小岛 | Harbor Light Town",
-          brand_name: "候时小镇",
-          brand_sub: "· 街角留影",
-          nav_trailer: "实机宣传片",
-          nav_features: "游戏特色",
-          nav_download: "下载与试玩",
-          nav_faq: "常见问题",
-          count_note: "按下载请求计次，含重复下载和测试。官网自 3.1.1 起统计，GitHub 含历史版本。数据会稍有延迟。",
-          hero_badge: "v3.1.2 街角留影 · 免费开源 · 可离线游玩",
-          hero_lead: "把任务交给 AI 编程助手后，总有那么一两分钟无处安放。<br />来<strong>《候时小镇》</strong>钓一尾鱼、点一盏灯、养一座海岛——<strong>联动本机 AI 助手后，任务一完成，游戏自动暂停并收起</strong>，让你放心切回工作窗口。",
-          cta_play: "立即在线试玩（免下载）",
-          cta_win: "下载 Windows 悬浮窗版（890 KB）",
-          sub_html: "下载单文件离线版（691 KB · 跨平台）",
-          sub_pv: "看 78 秒实机宣传片",
-          sub_src: "查看开源代码",
-          pv_kicker: "78-SECOND TRAILER",
-          pv_title: "78 秒看懂《候时小镇》",
-          pv_desc: "两版实机演示都保留了配乐和游戏音效，可以随时切换普通话旁白。",
-          pv_tip: "点击播放后加载视频",
-          track_zh: "普通话旁白版",
-          track_silent: "无旁白版",
-          feat_kicker: "WHY HARBOR LIGHT TOWN",
-          feat_title: "为「随时可以切回工作」而生的海岛小世界",
-          feat_desc: "不催促、不惩罚、不绑架进度，只把等待 AI 的碎片时间安放得更舒服一点。",
-          f1_tag: "零惩罚随时打断",
-          f1_title: "等 AI 跑代码的那几分钟，在桌面角落钓会儿鱼",
-          f1_p1: "干盯着终端容易浮躁，掏出手机一刷又容易忘了时间，而普通游戏在 AI 回复时根本停不下来。",
-          f1_li1: "6 种天然适配随时暂停的小玩法：种植、点灯、配送、钓鱼、明信片拼图、码头理货",
-          f1_li2: "切回工作窗口时鱼不会脱钩，拼图保留选中的那块，配送不限时，麦子切走也照样成熟",
-          f1_li3: "支持置顶悬浮与一键收起为状态条，几乎不占屏幕空间",
-          f2_tag: "本机 Hooks 原生联动",
-          f2_title: "联动你的 AI 助手，任务一完成自动暂停",
-          f2_p1: "在 Windows 悬浮窗版点顶栏「关联 AI」，即可基于官方本机钩子（Hooks / 插件）接入 Codex、Claude Code、Google Antigravity 与 DeepSeek Harness（dsh web）。",
-          f2_li1: "任务结束或出错时自动暂停，窗口默认收起为状态条，不抢焦点",
-          f2_li2: "Codex 每轮首次请求权限时，默认只在底栏无声提示 6 秒。可改为暂停，小镇不会替你审批",
-          f2_li3: "没有用这些工具也能完整游玩，内置 3/5 分钟倒计时和 10 秒「试提醒」模拟",
-          f2_privacy: "AI 提醒在本机处理，无需 API Key，不保存提示词或回复正文。Windows 版可向 GitHub 检查更新，存档和对话都留在本机。",
-          f3_tag: "会回应你的小岛",
-          f3_title: "用心看处处有回响，随手玩也毫无负担",
-          f3_p1: "如果你愿意慢下来细看，会发现自己在岛上做过的每件事都留下了有逻辑的前后变化——帮街坊修好的舷梯、寄回旧岛的极光照片、升过级的屋檐与点亮的街灯，都会真切改变这座小岛的模样。",
-          f3_p2: "海面、灯塔、门窗、9 位出门散步的街坊和 27 封带插画的故事回信里，还藏着许多可点击的彩蛋、互动与随时间悄悄流转的变化；但这些设计绝不绑架数值或进度——如果不那么关注，只是等 AI 时随手玩玩、推推剧情，也完全无所谓，一样能享受完整乐趣。",
-          f3_li1: "4 片海域、12 座以上可探索岛屿，跨岛特产航运、三级外观改造与街道装饰",
-          f3_li2: "「候时日记」自动记录回信街景，支持手动拍照留影与「今昔对照」滑杆",
-          f3_li3: "「赏景模式」支持放大到 300% 细看夜景与街坊动静，赏景时照常接收 AI 提醒",
-          gif_cap: "街坊会沿街出门散步",
-          gal_1: "点亮一条街：旋转电路给小屋通电",
-          gal_2: "赏景模式：12 块地晚霞全景细节",
-          gal_3: "三级住宅外观改造：随心切换街区风格",
-          dl_kicker: "PLAY OR DOWNLOAD",
-          dl_title: "选择你的登岛方式",
-          dl_desc: "本站直连高速下载，中国大陆无需 VPN；所有代码随包公开，永久免费。",
-          dl_win_title: "Windows 悬浮窗版",
-          dl_win_desc: "最完整的「边等 AI 边玩」体验，适合日常在 Windows 上使用 AI 编程工具的开发者。",
-          dl_win_p1: "一键关联 Codex / Claude Code / Antigravity / DeepSeek Harness",
-          dl_win_p2: "AI 任务完成自动暂停、收起状态栏，赏景模式自动放大窗口",
-          dl_win_p3: "随包附带全部 C# / HTML 源码与本机重新编译脚本",
-          dl_win_btn: "直接下载 Windows 版",
-          dl_win_note: "需要 Windows x64、.NET Framework 4.8 和 Edge WebView2。解压后运行 Harbor.exe，程序尚未签名。3.1.1 起默认每天检查更新，点「下载并安装」才会升级。3.1.0 用户请先导出存档，退出后将新版解压到原位置。",
-          dl_web_title: "在线试玩 / 单文件离线版",
-          dl_web_desc: "Windows、macOS、Linux 与手机浏览器通用，零安装、零后端，打开就能先逛一圈海岛。",
-          dl_web_p1: "完整包含 3.1「街角留影」全部海域、小玩法、日记与剧情",
-          dl_web_p2: "不连 AI 时内置 3/5 分钟倒计时和 10 秒「试提醒」模拟",
-          dl_web_p3: "单文件 HTML 离线保存本地，进度可随时导出迁移到桌面版",
-          dl_web_play: "立即在线试玩",
-          dl_web_down: "下载离线单文件",
-          dl_web_note: "存档保存在当前浏览器。切换域名、网址协议、离线文件或设备前，请在「图鉴 → 迁移存档」导出备份，再到新位置导入。",
-          faq_title: "常见问题",
-          q1: "平时不用 AI 编程工具，也能完整玩这个游戏吗？",
-          a1: "完全可以！所有 4 片海域、12 座以上岛屿、6 种小玩法、街坊故事回信与候时日记都不依赖 AI 工具。游戏底部也自带 3 分钟 / 5 分钟手动番茄钟倒计时，以及 10 秒「试提醒」按钮，当作轻松的桌面摸鱼或休息计时小游戏来玩一样合适。",
-          q2: "关联 AI 工具会读取、保存或上传我的代码和聊天记录吗？",
-          a2: "小镇只在本机识别工具、会话和任务状态，不保存或上传代码和对话。修改已有配置前，会在原目录留下 .HarborLight-时间戳.bak 备份，里面可能有密钥。请勿分享。确认工具工作正常后，可手动删除不再需要的备份，解除关联时会保留这些文件。Windows 版每天最多自动向 GitHub 检查一次更新，可在「关联 AI」或「AI 设置」里的「检查更新」中关闭。",
-          q3: "为什么 Windows 首次打开 Harbor.exe 会弹出 SmartScreen 安全提示？",
-          a3: "因为这是个人免费开源项目，暂未购买价格较高的商业代码签名证书，Windows 对无签名的新程序都会默认弹出提示。为了让你完全放心，我们把全部 C# 宿主代码、单文件网页代码和一键重编脚本（source/重新编译.ps1）都直接放在压缩包和 GitHub 仓库里，欢迎随时查看源码或自己在本地编译运行。",
-          q4: "先在网页在线试玩了一会儿，后面想换 Windows 悬浮窗版，存档会丢吗？",
-          a4: "不会丢。在线网页版和 Windows 悬浮窗版各自独立保存进度，只需要在网页版里打开「图鉴 → 迁移存档」导出存档，再到 Windows 悬浮窗版导入即可无缝继续建设你的海岛。",
-          q5: "支持 macOS / Linux，或者想适配其他 AI 工具怎么办？",
-          a5: "macOS 和 Linux 目前可以直接通过本页「立即在线试玩」或下载 691 KB 单文件离线版游玩全部游戏内容。如果你希望支持 macOS 原生菜单栏悬浮窗，或适配 Cursor、OpenCode、Gemini CLI 等工具，欢迎去 GitHub Issues 留言告诉我们！",
-          ft_play: "在线试玩",
-          ft_dl: "下载安装包",
-          ft_gh: "GitHub 开源仓库",
-          ft_issue: "反馈与建议",
-          ft_copy: "候时小镇 · 街角留影（Harbor Light Town） · 免费开源像素风海岛小游戏 · houshitown.com"
-        },
-        en: {
-          title: "Harbor Light Town (候时小镇) — You Wait for AI, The Town Waits for You",
-          brand_name: "Harbor Light Town",
-          brand_sub: "· Streetlight Snapshots",
-          nav_trailer: "Trailer",
-          nav_features: "Features",
-          nav_download: "Download",
-          nav_faq: "FAQ",
-          count_note: "Download requests include repeats and tests. Site counts start with 3.1.1. GitHub includes previous versions. Figures may lag.",
-          hero_badge: "v3.1.2 Preview · Free & Open Source · Play Offline",
-          hero_lead: "Waiting 1–3 minutes on an AI coding agent leaves an awkward gap.<br />Fish, light up streets, or build an island in <strong>Harbor Light Town</strong>—when your AI finishes a task, <strong>the game auto-pauses and collapses</strong> so you can jump straight back to work.",
-          cta_play: "Play Instantly in Browser",
-          cta_win: "Download Windows Widget (890 KB)",
-          sub_html: "Download Standalone Offline HTML (691 KB · Cross-platform)",
-          sub_pv: "Watch 78s Trailer",
-          sub_src: "View Source on GitHub",
-          pv_kicker: "78-SECOND TRAILER",
-          pv_title: "See Harbor Light Town in 78 Seconds",
-          pv_desc: "Both versions include music and in-game sounds. Switch Mandarin narration on or off at any time.",
-          pv_tip: "The video loads when you press play",
-          track_zh: "Mandarin Voiceover",
-          track_silent: "Music & SFX Only",
-          feat_kicker: "WHY HARBOR LIGHT TOWN",
-          feat_title: "A Cozy Pixel Island Built Around Zero-Penalty Interruptions",
-          feat_desc: "No FOMO, no timers punishing you for going back to work—just a warm little harbor waiting in the corner.",
-          f1_tag: "Pause-Safe Mini-Games",
-          f1_title: "Go Fishing in a Floating Window While Your Agent Runs",
-          f1_p1: "Staring at logs is tiring, scrolling your phone steals focus, and regular games can't be dropped mid-round.",
-          f1_li1: "6 bite-sized mini-games: farming, streetlamp circuits, untimed deliveries, fishing, postcard puzzles, and harbor tile-matching",
-          f1_li2: "Fish never escape when paused, highlighted puzzle tiles stay selected, and crops keep growing while you code",
-          f1_li3: "Pin on top or collapse into a slim status bar whenever you need screen space",
-          f2_tag: "Official Local Hooks",
-          f2_title: "AI Replies. Town Auto-Pauses.",
-          f2_p1: "Click Link AI in the Windows widget to connect local hooks for OpenAI Codex, Claude Code, Google Antigravity, and DeepSeek Harness (dsh web).",
-          f2_li1: "When a task ends or fails, the game pauses and the window collapses by default without taking focus",
-          f2_li2: "By default, the first Codex permission request each turn shows a silent six-second hint. You can enable pausing. The game never approves requests for you.",
-          f2_li3: "Works completely standalone too, with built-in 3/5-min focus timers and a 10-second test reminder",
-          f2_privacy: "AI alerts work locally without API keys. The game does not store prompts or replies. The Windows widget can check GitHub for updates without sending saves or conversations.",
-          f3_tag: "A Living Archipelago",
-          f3_title: "Rewards Curiosity Without Ever Demanding It",
-          f3_p1: "Look closely and you'll notice your actions leave logical, visible changes across the islands—repaired gangplanks, mailed aurora photos, remodeled roofs, and lit coastal lanterns all reshape your town over time.",
-          f3_p2: "Hidden across the harbor, lighthouses, 9 strolling villagers, and 27 illustrated letters are plenty of clickable Easter eggs and subtle time-passing touches. Don't feel like hunting details? Nothing gates progress—play casually for the core loop and stories with zero pressure.",
-          f3_li1: "4 seas & 12+ islands to unlock, inter-island shipping, tier-3 building remodels, and street decor",
-          f3_li2: "Town Diary automatically captures letter snapshots, plus manual snapshots and before/after sliders",
-          f3_li3: "Scenic Zoom Mode up to 300% to inspect nighttime details while still receiving AI reminders",
-          gif_cap: "Villagers stroll along your roads",
-          gal_1: "Streetlamp Circuits: Wire up cozy cottages",
-          gal_2: "Scenic Mode: 12-lot sunset island panorama",
-          gal_3: "Tier-3 Remodels: Multiple architectural variants",
-          dl_kicker: "PLAY OR DOWNLOAD",
-          dl_title: "Pick How You Want to Visit",
-          dl_desc: "Direct high-speed download hosted right here on houshitown.com. Free and open source.",
-          dl_win_title: "Windows Floating Widget",
-          dl_win_desc: "The full side-by-side coding companion with automatic AI hook notifications.",
-          dl_win_p1: "One-click local hooks for Codex, Claude Code, Antigravity & DeepSeek Harness",
-          dl_win_p2: "Auto-pause & collapse when AI replies, auto-expand in Scenic Mode",
-          dl_win_p3: "Full C# host source, HTML source & local rebuild script included",
-          dl_win_btn: "Download Windows ZIP",
-          dl_win_note: "Requires Windows x64, .NET Framework 4.8 and Edge WebView2. Extract and run Harbor.exe (unsigned). Version 3.1.1 and later check daily by default and install only after you confirm. On 3.1.0, export a save, quit and replace the files in the original folder.",
-          dl_web_title: "Play Online / Standalone HTML",
-          dl_web_desc: "Works on Windows, macOS, Linux, and mobile browsers. Zero install, single file.",
-          dl_web_p1: "Includes every sea, mini-game, illustrated letter, and town diary feature",
-          dl_web_p2: "Built-in 3/5-min focus timers and 10s simulated reminder without AI hooks",
-          dl_web_p3: "Save locally offline and export/import saves to the Windows widget anytime",
-          dl_web_play: "Play in Browser Now",
-          dl_web_down: "Download Offline HTML",
-          dl_web_note: "The game is in Simplified Chinese. Saves are local to the browser and address. Export via 图鉴 → 迁移存档 before changing domains, protocols, offline files or devices, then import at the new location.",
-          faq_title: "Frequently Asked Questions",
-          q1: "Can I play without any AI coding tools?",
-          a1: "Yes! Every island, mini-game, letter, and diary feature works 100% standalone. Built-in 3-minute and 5-minute manual timers let you use it as a cozy break companion too.",
-          q2: "Does linking AI tools read or upload my code and conversations?",
-          a2: "Alerts use only tool, session and task status information on your computer. Code and chats are never stored or uploaded by the game. Before changing an existing configuration, the widget keeps a .HarborLight-<timestamp>.bak copy alongside it. This file may contain keys. Keep it private and remove it manually when you no longer need it, even after unlinking. The Windows widget checks GitHub for updates at most once a day. You can turn this off under 关联 AI or AI 设置 → 检查更新.",
-          q3: "Why does Windows SmartScreen warn when opening Harbor.exe?",
-          a3: "Harbor.exe is a free indie open-source release without a commercial code-signing certificate. All C# host source, single-file HTML game source, and source/重新编译.ps1 are included so you can audit or compile it yourself.",
-          q4: "Can I move my browser save to the Windows floating app later?",
-          a4: "Yes. Browser and Windows saves are kept separate, and you can export/import your progress anytime via the in-game Archive → Save Migration panel.",
-          q5: "What about macOS / Linux or other AI tools like Cursor?",
-          a5: "macOS and Linux users can play the complete game right now via Play Online or the 691 KB standalone HTML file. If you'd like a native macOS menu-bar host or hooks for Cursor, OpenCode, or Gemini CLI, let us know on GitHub Issues!",
-          ft_play: "Play Online",
-          ft_dl: "Downloads",
-          ft_gh: "GitHub Repository",
-          ft_issue: "Feedback & Issues",
-          ft_copy: "Harbor Light Town (候时小镇) · Free & Open-Source Offline Pixel Island Game · houshitown.com"
-        }
-      };
+(() => {
+  'use strict';
+  const i18n = {
+  "zh": {
+    "title": "候时小镇 · 街角留影 — 把等 AI 干活的几分钟，交给一座小岛 | Harbor Light Town",
+    "brand_name": "候时小镇",
+    "nav_trailer": "实机宣传片",
+    "nav_features": "岛上生活",
+    "nav_download": "下载与试玩",
+    "nav_faq": "常见问题",
+    "count_note": "按下载请求计次，含重复下载和测试。官网自 3.1.1 起统计，GitHub 含历史版本。数据会稍有延迟。",
+    "cta_play": "在线试玩",
+    "cta_win": "下载 Windows 版",
+    "sub_pv": "看实机宣传片  ·  1:18",
+    "pv_kicker": "实机宣传片",
+    "pv_title": "用 78 秒，逛一圈候时小镇",
+    "pv_desc": "点击播放后加载视频。切换旁白时会保留播放进度。",
+    "track_zh": "普通话旁白",
+    "track_silent": "仅配乐和音效",
+    "feat_kicker": "街角留影",
+    "feat_title": "每次回来，岛上都多一点变化",
+    "f1_tag": "六种玩法",
+    "f1_title": "短短几分钟，也能钓上一尾鱼",
+    "f1_p1": "在桌面角落抛竿，等浮漂沉下去再提竿。鱼在挣扎时松一点线，别让线绷得太紧。",
+    "f1_li1": "种植、点灯、配送、钓鱼、明信片拼图和码头理货，想换就换。",
+    "f1_li2": "暂停时鱼不会跑，选中的拼图还在，麦子也会继续长。",
+    "f1_li3": "Windows 悬浮窗可以置顶，需要更多空间时就收成一条状态栏。",
+    "f2_tag": "桌面联动",
+    "f2_title": "让小镇替你留意任务进度",
+    "f2_p1": "在 Windows 版点「关联 AI」，选择 Codex、Claude Code、Antigravity 或 DeepSeek Harness（dsh web），确认后即可接收本机提醒。",
+    "f2_li1": "任务结束或出错时自动暂停，窗口默认收起，不抢焦点。",
+    "f2_li2": "想在每次请求时暂停，可在「AI 设置」中打开「Codex 请求权限时暂停」。小镇不会替你审批。",
+    "f2_li3": "不用 AI 也能设置 3 分钟或 5 分钟计时，或点「试提醒」模拟 10 秒任务。",
+    "f2_privacy": "AI 提醒在本机处理，无需 API Key，不保存提示词或回复正文。Windows 版可向 GitHub 检查更新，存档和对话都留在本机。",
+    "f3_tag": "海岛日记",
+    "f3_title": "街坊的故事，写在街道上",
+    "f3_p1": "修好的舷梯、寄回来的极光照片、亮起来的街灯，都留在你的小岛上。沿街走走，还能碰见出来散步的老朋友。",
+    "f3_p2": "9 位街坊和 27 封插画回信里藏着彩蛋。错过也不影响进度。",
+    "f3_li1": "探索 4 片海域、12 座以上岛屿，运送特产，改造三级建筑，布置街道。",
+    "f3_li2": "候时日记自动记录回信街景，也可以手动留影，拖动滑杆对照今昔。",
+    "f3_li3": "赏景模式可放大至 300%，桌面版赏景时照常接收提醒。",
+    "gif_cap": "街坊会沿街出门散步",
+    "gal_1": "灯亮了，一条街都醒了",
+    "gal_2": "暮灯岛的晚霞",
+    "gal_3": "同一栋住宅的不同模样",
+    "dl_kicker": "免费开源 · v3.1.2",
+    "dl_title": "选一种方式登岛",
+    "dl_desc": "想边等 AI 边玩，选 Windows 版。想先逛一逛，打开浏览器就能玩。",
+    "dl_win_title": "Windows 悬浮窗版",
+    "dl_win_desc": "把小镇放在桌面一角，让它替你留意 AI 任务。",
+    "dl_win_p1": "支持 Codex、Claude Code、Antigravity 和 DeepSeek Harness",
+    "dl_win_p2": "任务完成时暂停并收起，支持手动计时和试提醒",
+    "dl_win_p3": "随包附带全部 C# / HTML 源码与本机重新编译脚本",
+    "dl_win_btn": "下载 Windows 版",
+    "dl_win_note": "需要 Windows x64、.NET Framework 4.8 和 Edge WebView2。解压后运行 Harbor.exe，程序尚未签名。3.1.1 起默认每天检查更新，点「下载并安装」才会升级。3.1.0 用户请先导出存档，退出后将新版解压到原位置。",
+    "dl_web_title": "在线试玩 / 单文件离线版",
+    "dl_web_desc": "电脑和手机都能玩，不用注册。网页版不连接 AI 助手。",
+    "dl_web_p1": "完整包含 3.1「街角留影」全部海域、小玩法、日记与剧情",
+    "dl_web_p2": "切走或按 Esc 暂停，不接收桌面任务提醒",
+    "dl_web_p3": "同一浏览器本地保存，进度可以导出到 Windows 版",
+    "dl_web_play": "立即在线试玩",
+    "dl_web_down": "下载离线 HTML",
+    "dl_web_note": "存档保存在当前浏览器。切换域名、网址协议、离线文件或设备前，请在「图鉴 → 迁移存档」导出备份，再到新位置导入。",
+    "faq_title": "常见问题",
+    "q1": "不用 AI，也能玩完整的游戏吗？",
+    "a1": "可以。四片海域、六种玩法、街坊故事和候时日记都能独立游玩。需要计时的话，Windows 版还提供 3 分钟和 5 分钟倒计时。",
+    "q2": "关联 AI 工具会读取、保存或上传我的代码和聊天记录吗？",
+    "a2": "小镇只在本机识别工具、会话和任务状态，不保存或上传代码和对话。修改已有配置前，会在原目录留下 .HarborLight-时间戳.bak 备份，里面可能有密钥。请勿分享。确认工具工作正常后，可手动删除不再需要的备份，解除关联时会保留这些文件。Windows 版每天最多自动向 GitHub 检查一次更新，可在「关联 AI」或「AI 设置」里的「检查更新」中关闭。",
+    "q3": "为什么首次打开 Harbor.exe 可能看到 Windows 安全提示？",
+    "a3": "目前的 Windows 程序尚未签名，因此 SmartScreen 可能显示提示。安装包和 GitHub 仓库都提供了 C# 宿主、网页源码和重新编译脚本，方便你检查或自行编译。",
+    "q4": "从网页版换到 Windows 版，怎么接着玩？",
+    "a4": "两边独立保存。先在网页的「图鉴 → 迁移存档」导出进度，再到 Windows 版的同一位置导入。",
+    "q5": "用 Mac、Linux 或其他 AI 工具怎么办？",
+    "a5": "macOS 和 Linux 可以在线试玩，也可以下载单文件离线版。希望增加桌面平台或联动其他工具，欢迎通过页面底部的「反馈与建议」告诉我们。",
+    "ft_play": "在线试玩",
+    "ft_dl": "下载安装包",
+    "ft_gh": "GitHub 开源仓库",
+    "ft_issue": "反馈与建议",
+    "skip": "跳到正文",
+    "menu": "切换导航",
+    "nav_label": "主导航",
+    "nav_demo": "联动演示",
+    "edition": "街角留影",
+    "tagline": "把等 AI 干活的几分钟，交给一座小岛",
+    "intro": "钓一尾鱼，点一盏灯，慢慢建起自己的海岛。<br>Windows 版联动 AI 助手，任务完成时自动暂停。",
+    "hero_meta": "免费开源  ·  可离线",
+    "jump": "试试自动暂停",
+    "beacon": "点亮灯塔，向小船打招呼",
+    "try_tag": "Windows 悬浮窗 · 互动演示",
+    "try_title": "灯点到一半，AI 忙完了",
+    "try_intro": "点一下竖着的电线，给港边的小屋送电。接到一半时，试试让 AI 提前完成任务。",
+    "board_title": "暮港点灯",
+    "reset": "重来",
+    "pause_title": "任务已完成，游戏已暂停",
+    "progress": "已点亮 {n} / 3",
+    "save_text": "刚才点亮的 {n} 间小屋还在。",
+    "unlit": "电线的位置已经记住了。",
+    "resume": "继续点灯",
+    "finish": "模拟任务完成",
+    "request": "模拟权限请求",
+    "try_note": "这里模拟的是 Windows 版的默认提醒，不会连接你的 AI 或改动存档。",
+    "activity": "Codex 正在工作",
+    "permission": "Codex 已请求权限 · 游戏继续",
+    "paused": "Codex 已完成 · 游戏暂停",
+    "won": "港口的灯全亮了 · 点「重来」再玩一次",
+    "effect": "任务完成会暂停游戏。权限请求只在底栏短暂提示，你还可以继续点灯。",
+    "end_effect": "电线和灯光都停在这一刻。点「继续点灯」就能接着玩。",
+    "asked": "本轮首次请求只无声提示 6 秒，不会暂停。需要你操作时，请以 Codex 窗口为准。",
+    "again": "同一轮任务只提示一次。再来请求也不会打断你。",
+    "resumed": "电线留在原位。这里已开始模拟下一轮任务。",
+    "solved": "三间小屋都亮了。现在也能模拟任务完成，回来看看灯还在不在。",
+    "grid": "旋转电线点亮小屋",
+    "wire": "第 {r} 行第 {c} 列，{dir}电线，点按旋转",
+    "dir0": "横向",
+    "dir1": "竖向",
+    "preview": "放大查看",
+    "close": "关闭预览",
+    "poster": "查看海报",
+    "tracks": "选择宣传片音轨",
+    "alt0": "桌面编辑器旁的钓鱼悬浮窗",
+    "alt1": "任务结束时小镇暂停并提醒",
+    "alt2": "谷婆婆的回信和候时日记",
+    "alt3": "街坊在小镇散步"
+  },
+  "en": {
+    "title": "Harbor Light Town · A tiny island for the wait between AI tasks",
+    "brand_name": "Harbor Light Town",
+    "nav_trailer": "Trailer",
+    "nav_features": "Island life",
+    "nav_download": "Downloads",
+    "nav_faq": "FAQ",
+    "count_note": "Download requests include repeats and tests. Site counts start with 3.1.1. GitHub includes previous versions. Figures may lag.",
+    "cta_play": "Play online",
+    "cta_win": "Get Windows app",
+    "sub_pv": "Watch trailer  ·  1:18",
+    "pv_kicker": "Gameplay trailer",
+    "pv_title": "A 78-second trip around town",
+    "pv_desc": "Video loads on play. Switching narration keeps your place.",
+    "track_zh": "Mandarin",
+    "track_silent": "Music & SFX",
+    "feat_kicker": "Streetlight Snapshots",
+    "feat_title": "A little more town each time you visit",
+    "f1_tag": "Mini-games",
+    "f1_title": "Time for one more cast",
+    "f1_p1": "Cast from a corner of your desktop. Wait for the float to dip, set the hook and ease off the line when the fish pulls.",
+    "f1_li1": "6 bite-sized mini-games: farming, streetlamp circuits, untimed deliveries, fishing, postcard puzzles, and harbor tile-matching",
+    "f1_li2": "Fish never escape when paused, highlighted puzzle tiles stay selected, and crops keep growing while you code",
+    "f1_li3": "Pin on top or collapse into a slim status bar whenever you need screen space",
+    "f2_tag": "AI alerts",
+    "f2_title": "Let the town watch for you",
+    "f2_p1": "Click Link AI in the Windows widget to connect local hooks for OpenAI Codex, Claude Code, Google Antigravity, and DeepSeek Harness (dsh web).",
+    "f2_li1": "When a task ends or fails, the game pauses and the window collapses by default without taking focus",
+    "f2_li2": "By default, the first Codex permission request each turn shows a silent six-second hint. You can enable pausing. The game never approves requests for you.",
+    "f2_li3": "Works completely standalone too, with built-in 3/5-min focus timers and a 10-second test reminder",
+    "f2_privacy": "AI alerts work locally without API keys. The game does not store prompts or replies. The Windows widget can check GitHub for updates without sending saves or conversations.",
+    "f3_tag": "Island diary",
+    "f3_title": "Stories you can see on your streets",
+    "f3_p1": "A repaired gangplank, a postcard from the aurora, a newly lit street. The town remembers the errands you run for your neighbors.",
+    "f3_p2": "Meet nine residents and discover 27 illustrated letters. You can skip hidden details without losing progress.",
+    "f3_li1": "4 seas & 12+ islands to unlock, inter-island shipping, tier-3 building remodels, and street decor",
+    "f3_li2": "Town Diary automatically captures letter snapshots, plus manual snapshots and before/after sliders",
+    "f3_li3": "Scenic Zoom Mode up to 300% to inspect nighttime details while still receiving AI reminders",
+    "gif_cap": "Villagers stroll along your roads",
+    "gal_1": "A street full of lights",
+    "gal_2": "Sunset over the island",
+    "gal_3": "One house, several designs",
+    "dl_kicker": "Free and open source · v3.1.2",
+    "dl_title": "Choose how to visit",
+    "dl_desc": "For AI alerts, get the Windows app. To explore the island first, play in your browser. The game is in Simplified Chinese.",
+    "dl_win_title": "Windows Floating Widget",
+    "dl_win_desc": "Keep a floating island next to your work and get notified when your task ends.",
+    "dl_win_p1": "One-click local hooks for Codex, Claude Code, Antigravity & DeepSeek Harness",
+    "dl_win_p2": "Auto-pause & collapse when AI replies, auto-expand in Scenic Mode",
+    "dl_win_p3": "Full C# host source, HTML source & local rebuild script included",
+    "dl_win_btn": "Download for Windows",
+    "dl_win_note": "Requires Windows x64, .NET Framework 4.8 and Edge WebView2. Extract and run Harbor.exe (unsigned). Version 3.1.1 and later check daily by default and install only after you confirm. On 3.1.0, export a save, quit and replace the files in the original folder.",
+    "dl_web_title": "Play Online / Standalone HTML",
+    "dl_web_desc": "Open in a desktop or mobile browser. No account or AI connection needed.",
+    "dl_web_p1": "Includes every sea, mini-game, illustrated letter, and town diary feature",
+    "dl_web_p2": "Switch away or press Esc to pause. AI task alerts are Windows-only.",
+    "dl_web_p3": "Save locally offline and export/import saves to the Windows widget anytime",
+    "dl_web_play": "Play online",
+    "dl_web_down": "Offline HTML",
+    "dl_web_note": "The game is in Simplified Chinese. Saves are local to the browser and address. Export via 图鉴 → 迁移存档 before changing domains, protocols, offline files or devices, then import at the new location.",
+    "faq_title": "Frequently Asked Questions",
+    "q1": "Can I play without any AI coding tools?",
+    "a1": "Yes. Every island, story and mini-game works without AI. The Windows version also has optional three- and five-minute timers.",
+    "q2": "Does linking AI tools read or upload my code and conversations?",
+    "a2": "Alerts use only tool, session and task status information on your computer. Code and chats are never stored or uploaded by the game. Before changing an existing configuration, the widget keeps a .HarborLight-<timestamp>.bak copy alongside it. This file may contain keys. Keep it private and remove it manually when you no longer need it, even after unlinking. The Windows widget checks GitHub for updates at most once a day. You can turn this off under 关联 AI or AI 设置 → 检查更新.",
+    "q3": "Why does Windows SmartScreen warn when opening Harbor.exe?",
+    "a3": "Harbor.exe is a free indie open-source release without a commercial code-signing certificate. All C# host source, single-file HTML game source, and source/重新编译.ps1 are included so you can audit or compile it yourself.",
+    "q4": "Can I move my browser save to the Windows floating app later?",
+    "a4": "Yes. Browser and Windows saves are kept separate, and you can export/import your progress anytime via the in-game Archive → Save Migration panel.",
+    "q5": "What about macOS / Linux or other AI tools like Cursor?",
+    "a5": "macOS and Linux users can play the complete game right now via Play Online or the 691 KB standalone HTML file. If you'd like a native macOS menu-bar host or hooks for Cursor, OpenCode, or Gemini CLI, let us know on GitHub Issues!",
+    "ft_play": "Play Online",
+    "ft_dl": "Downloads",
+    "ft_gh": "GitHub Repository",
+    "ft_issue": "Feedback & Issues",
+    "skip": "Skip to content",
+    "menu": "Toggle navigation",
+    "nav_label": "Main navigation",
+    "nav_demo": "Try auto-pause",
+    "edition": "Streetlight Snapshots",
+    "tagline": "A little island for the minutes while AI works.",
+    "intro": "Fish, light the streets and build a town. Link your AI assistant on Windows and the game pauses when its task ends.",
+    "hero_meta": "Free · Open source",
+    "jump": "Try auto-pause",
+    "beacon": "Flash the lighthouse to greet the boat",
+    "try_tag": "Windows widget · Interactive demo",
+    "try_title": "What if your AI finishes first?",
+    "try_intro": "Turn a vertical wire to light a house. Halfway through the puzzle, try finishing the AI task.",
+    "board_title": "Harbor lights",
+    "reset": "Reset",
+    "pause_title": "Task complete. Game paused.",
+    "progress": "{n} / 3 lit",
+    "save_text": "Houses still lit: {n} of 3.",
+    "unlit": "Every wire is still in place.",
+    "resume": "Resume puzzle",
+    "finish": "Finish AI task",
+    "request": "Request permission",
+    "try_note": "This simulates default Windows alerts locally. It never connects to an assistant or changes your save.",
+    "activity": "Codex is working",
+    "permission": "Codex requested permission · Still playing",
+    "paused": "Codex finished · Game paused",
+    "won": "Every house is lit! Reset to play again.",
+    "effect": "Finishing a task pauses the game. A permission request briefly appears in the status bar while you play.",
+    "end_effect": "Your lights and wires stay put. Resume the puzzle to pick up where you left off.",
+    "asked": "The first request each turn shows a silent hint for six seconds. Check Codex to see if it needs you.",
+    "again": "Only the first request in a turn shows a hint. The game keeps going.",
+    "resumed": "Your wires are right where you left them. A new simulated turn has started.",
+    "solved": "All three houses are lit. Finish the task and resume to see them stay on.",
+    "grid": "Rotate the wires to light the houses",
+    "wire": "Row {r}, column {c}, {dir} wire. Press to rotate.",
+    "dir0": "horizontal",
+    "dir1": "vertical",
+    "preview": "Enlarge",
+    "close": "Close preview",
+    "poster": "View poster",
+    "tracks": "Trailer audio",
+    "alt0": "Fishing in a floating window beside an editor",
+    "alt1": "The paused game after a task ends",
+    "alt2": "A letter from Granny Gu in the town diary",
+    "alt3": "A resident walking around town"
+  }
+};
+  const byId = id => document.getElementById(id);
+  const all = q => [...document.querySelectorAll(q)];
+  let currentLang = 'zh';
+  function t(key, args = {}) {
+    return i18n[currentLang][key].replace(/\{(\w+)\}/g, (_, k) => args[k]);
+  }
 
-      let currentLang = "zh";
-      const pvVideo = document.getElementById("pvVideo");
-      const pvSource = document.getElementById("pvSource");
-      const trackBtns = Array.from(document.querySelectorAll(".track-btn"));
-      const langToggle = document.getElementById("langToggle");
-
-      function setVideoTrack(track, keepTime) {
-        const targetSrc = track === "silent" ? "./media/pv-silent-3.1.1.mp4" : "./media/pv-zh-3.1.1.mp4";
-        trackBtns.forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-track") === track);
-        });
-        if (pvSource.getAttribute("src") === targetSrc) return;
-        const wasPlaying = !pvVideo.paused && !pvVideo.ended;
-        const t = keepTime ? pvVideo.currentTime : 0;
-        pvSource.setAttribute("src", targetSrc);
-        pvVideo.load();
-        if (t > 0) {
-          pvVideo.addEventListener("loadedmetadata", function onMeta() {
-            pvVideo.removeEventListener("loadedmetadata", onMeta);
-            try { pvVideo.currentTime = Math.min(t, pvVideo.duration || t); } catch (e) {}
-            if (wasPlaying) pvVideo.play().catch(function () {});
-          });
-        } else if (wasPlaying) {
-          pvVideo.play().catch(function () {});
-        }
-      }
-
-      let downloadStats;
+        let downloadStats;
       function renderStats(lang = currentLang) {
         if (!downloadStats) return;
         const zh = lang === "zh";
@@ -1254,60 +959,219 @@
           .then(data => { downloadStats = data; renderStats(); }).catch(() => {});
       }
 
-      function applyLang(lang) {
-        renderStats(lang);
-        currentLang = lang;
-        const dict = i18n[lang];
-        document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
-        document.title = dict.title;
-        langToggle.textContent = lang === "en" ? "中文" : "EN";
 
-        document.querySelectorAll("[data-i18n]").forEach(function (el) {
-          const key = el.getAttribute("data-i18n");
-          if (dict[key] !== undefined) el.textContent = dict[key];
-        });
-        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
-          const key = el.getAttribute("data-i18n-html");
-          if (dict[key] !== undefined) el.innerHTML = dict[key];
-        });
+  const menu = byId('menu');
+  function toggleMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    byId('links').classList.toggle('open',open);
+  }
+  menu.onclick = e => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    toggleMenu(open);
+    if (open && e.detail===0) byId('links').querySelector('a').focus();
+  };
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) toggleMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      toggleMenu(false); menu.focus();
+    }
+  });
+  document.querySelector('.topbar').addEventListener('focusout',e=>{
+    if (!e.currentTarget.contains(e.relatedTarget)) toggleMenu(false);
+  });
+  const header = document.querySelector('.topbar');
+  function onScroll(){ header.classList.toggle('scrolled',scrollY>16); }
+  onScroll();
+  addEventListener('scroll', onScroll, {passive:true});
 
-        setVideoTrack(lang === "en" ? "silent" : "zh", false);
+  const beacon = byId('beacon');
+  let flashTimer;
+  beacon.onclick = () => {
+    clearTimeout(flashTimer);
+    beacon.classList.remove('flash');
+    void beacon.offsetWidth;
+    beacon.classList.add('flash');
+    flashTimer = setTimeout(()=>beacon.classList.remove('flash'),2500);
+  };
+
+  // The three branches share a fixed left rail. A horizontal segment passes
+  // current only when every segment before it is connected.
+    function wire(mask){
+    const ports=['50 0','100 50','50 100','0 50'];
+    const dirs=ports.map((_,i)=>i).filter(i=>mask&1<<i);
+    const bends=['50 29','71 50','50 71','29 50'];
+    const [a,b]=dirs;
+    const path=dirs.length===2&&b-a!==2?
+      'M'+ports[a]+'L'+bends[a]+'Q50 50 '+bends[b]+'L'+ports[b]:
+      dirs.map(d=>'M50 50L'+ports[d]).join('');
+    return '<svg class="hp-wire" aria-hidden="true" viewBox="0 0 100 100">'+
+      '<path d="'+path+'" stroke="#112238" stroke-width="25"/>'+
+      '<path d="'+path+'" stroke="currentColor" stroke-width="14"/>'+
+      '<path d="'+path+'" stroke="#fff8d4" stroke-width="3" opacity=".38"/>'+
+      (dirs.length>2?'<circle cx="50" cy="50" r="10" fill="currentColor"/><circle cx="50" cy="50" r="4" fill="#fffcde"/>':'')+'</svg>';
+  }
+  function source(){
+    return '<svg aria-hidden="true" class="hp-sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#e88c43" stroke="#432d31" stroke-width="2"/><circle cx="20" cy="20" r="15" fill="#ffb557" stroke="#ffe9a7" stroke-width="2"/><path d="M22 7 11 22h8l-1 11 11-16h-8Z" fill="#fffbd4" stroke="#874127" stroke-width="2" stroke-linejoin="round"/></svg>';
+  }
+
+  const house = "<svg class=\"sprite\" viewBox=\"0 0 24 24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"#e5955b\" d=\"M4 9h16v13H4z\"/><path fill=\"#ffdfac\" d=\"M5 12h14v8H5z\"/><path fill=\"#b84f47\" d=\"M1 10h3V8h3V6h3V4h4v2h4V3h2v7h3v3H1z\"/><path fill=\"#fa8560\" d=\"M2 9h3V7h3V5h2V3h4v2h2v2h2v2h3v2H2z\"/><path fill=\"#744b47\" d=\"M7 15h4v6H7zM14 15h3v3h-3z\"/><path fill=\"#ffdb66\" d=\"M14 15h2v2h-2z\"/></svg>";
+  const widget = byId('widget'), board = byId('circuit');
+  const wires = [], tiles = [];
+  const fresh = () => [0,0,0, 0,1,0, 1,0,0];
+  let turns = fresh(), paused = false, requested = false, hintUntil = 0;
+  let hintTimer, explanation = 'effect';
+  for (let row=0; row<3; row++) {
+    for (let col=0; col<5; col++) {
+      const movable = col>0 && col<4;
+      const tile = document.createElement(movable?'button':'div');
+      tile.className = 'tile';
+      const mask = col===0?[6,7,3][row]:col===4?8:10;
+      tile.innerHTML = wire(mask)+(col===0 && row===1?source():col===4?house:'');
+      if (movable) {
+        const i = wires.length;
+        tile.type = 'button';
+        tile.addEventListener('click',()=>{
+          if (paused) return;
+          turns[i]++;
+          drawPuzzle();
+        });
+        wires.push(tile);
       }
-
-      trackBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          setVideoTrack(btn.getAttribute("data-track"), true);
-        });
-      });
-
-      langToggle.addEventListener("click", function () {
-        applyLang(currentLang === "zh" ? "en" : "zh");
-      });
-
-      // 灯箱放大查看实机图
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightboxImg");
-      const lightboxClose = document.getElementById("lightboxClose");
-
-      function closeLightbox() {
-        lightbox.classList.remove("open");
-        lightboxImg.src = "";
+      tiles.push(tile); board.appendChild(tile);
+    }
+  }
+  function drawPuzzle(){
+    let lit = 0, count = 0;
+    for (let row=0; row<3; row++) {
+      let live = true;
+      for (let col=0; col<5; col++) {
+        const tile = tiles[row*5+col];
+        if (col>0 && col<4) {
+          const i=row*3+col-1, orientation=turns[i]%2;
+          live = live && !orientation;
+          tile.firstElementChild.style.transform='rotate('+turns[i]*90+'deg)';
+          tile.setAttribute('aria-label',t('wire',{r:row+1,c:col+1,dir:t('dir'+orientation)}));
+          tile.disabled=paused;
+        }
+        tile.classList.toggle('lit',live);
       }
+      if(live){lit|=1<<row;count++;}
+    }
+    const scene='./media/pier-'+lit+'.png';
+    if(byId('shore').getAttribute('src')!==scene)byId('shore').src=scene;
+    const hint = requested && Date.now()<hintUntil;
+    byId('score').textContent=t('progress',{n:count});
+    byId('saved').textContent=count?t('save_text',{n:count}):t('unlit');
+    byId('pause').hidden=!paused;
+    byId('finish').disabled=byId('request').disabled=byId('reset').disabled=paused;
+    widget.dataset.state=paused?'paused':hint?'hint':'playing';
+    byId('activity').textContent=t(paused?'paused':hint?'permission':lit===7?'won':'activity');
+    byId('effect').textContent=t(paused?'end_effect':lit===7&&!hint?'solved':explanation);
+  }
+  function nextTurn(restart){
+    clearTimeout(hintTimer);requested=false;paused=false;hintUntil=0;
+    if(restart)turns=fresh();
+    explanation=restart?'effect':'resumed';
+    drawPuzzle();
+  }
+  byId('reset').onclick=()=>nextTurn(true);
+  byId('finish').onclick=()=>{
+    paused=true;clearTimeout(hintTimer);hintUntil=0;drawPuzzle();
+    byId('resume').focus({preventScroll:true});
+  };
+  byId('resume').onclick=()=>{
+    nextTurn(false);
+    const i=turns.findIndex(v=>v%2);
+    wires[Math.max(i,0)].focus({preventScroll:true});
+  };
+  byId('request').onclick=()=>{
+    if(requested)explanation='again';
+    else {
+      requested=true;hintUntil=Date.now()+6000;explanation='asked';
+      hintTimer=setTimeout(()=>{hintUntil=0;drawPuzzle();},6000);
+    }
+    drawPuzzle();
+  };
 
-      document.querySelectorAll(".zoomable").forEach(function (img) {
-        img.addEventListener("click", function () {
-          lightboxImg.src = img.getAttribute("src");
-          lightboxImg.alt = img.getAttribute("alt") || "";
-          lightbox.classList.add("open");
-        });
-      });
-      lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox || e.target === lightboxClose) closeLightbox();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
-      });
-    })();
+  const panels = all('[data-panel]');
+  panels.forEach(button => button.onclick = () => {
+    panels.forEach(item=>{
+      const selected = item===button;
+      item.setAttribute('aria-pressed',String(selected));
+      byId(item.getAttribute('aria-controls')).hidden=!selected;
+    });
+  });
+
+  const dialog = byId('lightbox');
+  let origin;
+  function showPhoto(trigger,url,key){
+    origin=trigger;
+    byId('lightboxImg').src=url;
+    byId('lightboxImg').alt=byId('photoTitle').textContent=t(key);
+    dialog.showModal();
+  }
+  all('.zoomable').forEach(b=>b.onclick=()=>showPhoto(b,b.querySelector('img').src,b.dataset.photo));
+  byId('poster').onclick=()=>showPhoto(byId('poster'),byId('pvVideo').poster,'brand_name');
+  dialog.addEventListener('close',()=>{
+    byId('lightboxImg').removeAttribute('src');
+    origin.focus({preventScroll:true});
+  });
+  dialog.addEventListener('click',e=>{ if(e.target===dialog)dialog.close(); });
+
+  let pv = byId('pvVideo');
+  let savedPlayhead = null;
+  function audioTrack(button){
+    if(button.getAttribute('aria-pressed')==='true')return;
+    all('[data-track]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const track = button.dataset.track;
+    if (!savedPlayhead) savedPlayhead={time:pv.currentTime, playing:!pv.paused&&!pv.ended};
+    const path='./media/pv-'+track+'-3.1.1.mp4';
+    // Calling load() overrides preload="none". Keep both files idle until Play.
+    if (!savedPlayhead.time && !savedPlayhead.playing && !pv.readyState) {
+      const fresh = pv.cloneNode(true);
+      fresh.querySelector('source').setAttribute('src',path);
+      pv.replaceWith(fresh);
+      pv=fresh; savedPlayhead=null;
+      return;
+    }
+    byId('pvSource').setAttribute('src',path);
+    pv.onloadedmetadata=null;
+    const state=savedPlayhead;
+    if (state.time || state.playing) {
+      pv.preload='metadata';
+      pv.onloadedmetadata=()=>{
+        pv.onloadedmetadata=null;savedPlayhead=null;
+        pv.currentTime=Math.min(state.time,pv.duration||state.time);
+        if (state.playing)pv.play().catch(()=>{});
+      };
+    } else savedPlayhead=null;
+    pv.load();
+  }
+  all('[data-track]').forEach(b=>b.onclick=()=>audioTrack(b));
+
+  function applyLang(lang) {
+    currentLang=lang;
+    document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+    document.title=t('title');
+    byId('langToggle').querySelector('span').textContent=lang==='zh'?'EN':'中文';
+    byId('langToggle').setAttribute('aria-label',lang==='zh'?'Switch to English':'切换至中文');
+    all('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+    all('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
+    for(const [id,key] of [['links','nav_label'],['beacon','beacon'],['menu','menu'],['circuit','grid'],['lightboxClose','close'],['pvVideo','pv_title']])
+      byId(id).setAttribute('aria-label',t(key));
+    document.querySelector('.track-switch').setAttribute('aria-label',t('tracks'));
+    document.querySelector('.tabs').setAttribute('aria-label',t('nav_features'));
+    all('.zoomable').forEach(b=>{
+      b.querySelector('img').alt=t(b.dataset.photo);
+      b.setAttribute('aria-label',t('preview')+' · '+t(b.dataset.photo));
+    });
+    renderStats(lang);
+    drawPuzzle();
+  }
+  byId('langToggle').onclick=()=>applyLang(currentLang==='zh'?'en':'zh');
+  applyLang('zh');
+})();
+
   </script>
 </body>
 </html>
